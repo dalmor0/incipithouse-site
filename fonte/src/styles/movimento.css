@@ -86,15 +86,15 @@
   .mov .faixa-rota li { transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); }
   .mov .faixa-rota li:nth-child(2) { transition-delay: 80ms; }
   .mov .faixa-rota li:nth-child(3) { transition-delay: 160ms; }
-  .mov .faixa-rota:not([data-visto]) li { opacity: 0; translate: 0 24px; }
+  .mov .faixa-rota:not([data-visto]) li { opacity: 0; translate: 0 32px; }
 
   /* ===== 5. planos em cascata, pintura de empresas, Incipit gigante no fim (computador e celular) ===== */
-  .mov .lista > li { transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); }
-  .mov .lista > li:nth-child(2) { transition-delay: 80ms; }
-  .mov .lista > li:nth-child(3) { transition-delay: 160ms; }
-  .mov .entra[data-espera] .lista > li { opacity: 0; translate: 0 24px; }
+  .mov .lista > li { transition: opacity 800ms var(--ease-out), translate 800ms var(--ease-out); }
+  .mov .lista > li:nth-child(2) { transition-delay: 140ms; }
+  .mov .lista > li:nth-child(3) { transition-delay: 280ms; }
+  .mov .entra[data-espera] .lista > li { opacity: 0; translate: 0 36px; }
   .mov .revela { transition: opacity 900ms var(--ease-out) 80ms, scale 1200ms var(--ease-out) 80ms; }
-  .mov .entra[data-espera] .revela { opacity: 0; scale: 1.08; }
+  .mov .entra[data-espera] .revela { opacity: 0; scale: 1.14; }
   .mov .gigante-fim.entra, .mov .gigante-fim.entra[data-espera] { opacity: 1; transform: none; }
   .mov .gigante-fim span { transition: translate 1000ms var(--ease-out); }
   .mov .gigante-fim span:nth-child(2) { transition-delay: 50ms; }
@@ -108,9 +108,11 @@
   /* cada app entra na rolagem natural, o print primeiro e o texto logo atrás (rodada 4: sem cena presa em nenhuma
      largura; a cena presa segurava a tela parada por 0,4 a 0,8 s enquanto a pessoa rolava, e isso parecia travado) */
   .mov .sala.entra { transition: none; transform: none; opacity: 1; }
-  .mov .sala .porta-print, .mov .sala .sala-texto { transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out); }
-  .mov .sala .sala-texto { transition-delay: 90ms; }
-  .mov .sala.entra[data-espera] .porta-print, .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 20px; }
+  /* rodada 5: a entrada tem que dar pra ver (o Gustavo: "não tem as animações"); a moldura sobe e assenta, o texto vem atrás */
+  .mov .sala .porta-print { transition: opacity 800ms var(--ease-out), translate 900ms var(--ease-out), scale 900ms var(--ease-out); }
+  .mov .sala .sala-texto { transition: opacity 700ms var(--ease-out) 180ms, translate 800ms var(--ease-out) 180ms; }
+  .mov .sala.entra[data-espera] .porta-print { opacity: 0; translate: 0 56px; scale: 0.94; }
+  .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 32px; }
 
   /* ===== computador: palco preso, voo pro Instalador, paralaxe ===== */
   @media (min-width: 861px) {

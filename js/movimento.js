@@ -56,12 +56,13 @@
     if (faixa.getBoundingClientRect().top < window.innerHeight) faixa.setAttribute('data-visto', ''); // já está na primeira tela
   }
 
-  // ---- entradas: começam um pouco antes de a seção chegar (o site.js só solta com 10% dela na tela; rolando
-  // rápido no celular isso deixava um vão escuro por um instante) ----
+  // ---- entradas: soltam assim que a seção entra na tela (antes soltavam 25% antes de chegar e a animação já
+  // terminava fora da vista; o site.js sozinho só soltava com 10% dela na tela) ----
   var ioEntra = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.removeAttribute('data-espera'); ioEntra.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px 25% 0px' });
-  $$('.entra').forEach(function (el) { ioEntra.observe(el); });
+  }, { rootMargin: '0px 0px -4% 0px' }); // solta quando a seção já entrou um pouco na tela: a entrada acontece à vista
+  // os apps ficam de fora: eles soltam pelo site.js, com 10% deles já na tela, pra a moldura subir e acender à vista
+  $$('.entra').forEach(function (el) { if (!el.hasAttribute('data-sala')) ioEntra.observe(el); });
 
   // ---- imagens: decodificadas antes de chegar na tela (sem engasgo na hora em que aparecem) ----
   var ioImg = new IntersectionObserver(function (es) {
