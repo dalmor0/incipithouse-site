@@ -3,7 +3,7 @@
    Regras: SITES/esteira/11-movimento.md. Rodada 3 (Gustavo: "achei travado"): só transform e opacity (nada de
    clip-path, filter, sombra ou layout animado); will-change só enquanto a parte está na tela (o JS liga e desliga).
    Celular (até 860 px): nada preso à rolagem, só entradas simples na rolagem natural.
-   Computador: o palco dos apps preso à rolagem e os apps voando pro Instalador.
+   Computador e celular sem cena presa (rodada 4); no computador ficam os apps voando pro Instalador e a paralaxe.
    .js  = posto pelo cedo.js antes do primeiro quadro (a entrada do topo, que é keyframe e roda sozinha)
    .mov = posto também pelo cedo.js antes do primeiro quadro (o palco nasce armado, sem salto de layout); se o
           movimento.js não confirmar até o load, o cedo.js tira a .mov e a página volta a ser a de hoje.
@@ -64,6 +64,18 @@
   .js .abre-acao { animation: sobe 700ms var(--ease-out) 560ms both; }
   .js .cabeca { animation: aparece 600ms var(--ease-out) both; }
 
+  /* celular: a pintura e o botão já nascem inteiros (nada de vão escuro nem botão apagado); só o título entra, rápido */
+  @media (max-width: 860px) {
+    .js .abre-imagem.batente::after { content: none; animation: none; }
+    .js .abre-imagem img, .js .abre-acao { animation: none; }
+    .js .abre .palavra { animation-duration: 450ms; }
+    .js .abre .palavra:nth-child(1) { animation-delay: 0ms; }
+    .js .abre .palavra:nth-child(2) { animation-delay: 30ms; }
+    .js .abre .palavra:nth-child(3) { animation-delay: 60ms; }
+    .js .abre .palavra:nth-child(4) { animation-delay: 90ms; }
+    .js .abre .palavra:nth-child(5) { animation-delay: 120ms; }
+  }
+
   @keyframes sobe { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
   @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
   @keyframes desce-linha { from { transform: scaleY(0); } to { transform: scaleY(1); } }
@@ -93,38 +105,18 @@
   .mov .gigante-fim span:nth-child(7) { transition-delay: 300ms; }
   .mov .gigante-fim[data-espera] span { translate: 0 125%; }
 
-  /* celular: cada app entra na rolagem natural, o print primeiro e o texto logo atrás */
-  @media (max-width: 860px) {
-    .mov .sala.entra { transition: none; transform: none; opacity: 1; }
-    .mov .sala .porta-print, .mov .sala .sala-texto { transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out); }
-    .mov .sala .sala-texto { transition-delay: 90ms; }
-    .mov .sala.entra[data-espera] .porta-print, .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 20px; }
-  }
+  /* cada app entra na rolagem natural, o print primeiro e o texto logo atrás (rodada 4: sem cena presa em nenhuma
+     largura; a cena presa segurava a tela parada por 0,4 a 0,8 s enquanto a pessoa rolava, e isso parecia travado) */
+  .mov .sala.entra { transition: none; transform: none; opacity: 1; }
+  .mov .sala .porta-print, .mov .sala .sala-texto { transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out); }
+  .mov .sala .sala-texto { transition-delay: 90ms; }
+  .mov .sala.entra[data-espera] .porta-print, .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 20px; }
 
   /* ===== computador: palco preso, voo pro Instalador, paralaxe ===== */
   @media (min-width: 861px) {
     /* rolagem do topo e do fim (o movimento.js escreve as variáveis; parado, valem 0) */
     .mov .abre-imagem img { translate: 0 var(--py, 0px); }
     .mov .cena-final > img { scale: 1.1; translate: 0 var(--pf, 0px); }
-
-    /* ===== 3. palco dos apps: a cena fica presa e o app troca com a rolagem ===== */
-    .mov .palco { position: relative; height: 280svh; margin-top: 24px; margin-bottom: -160px; }
-    .mov .palco-cena { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
-    .mov .palco .sala.entra, .mov .palco .sala.entra[data-espera] { grid-area: 1 / 1; margin-top: 0; transition: none; transform: none; }
-    .mov .palco .sala:not([data-ativa]) { pointer-events: none; }
-    .mov .palco[data-anima] .porta-print, .mov .palco[data-anima] .sala-texto { will-change: transform, opacity; }
-    /* a moldura tem a mesma altura nos três apps: a troca acontece no mesmo lugar */
-    .mov .palco .porta-moldura img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; }
-    .mov .palco-rota {
-      display: grid; grid-auto-flow: column; gap: 32px; align-content: start; justify-content: start; position: absolute; z-index: 3; left: 0; top: 0;
-      transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0); transition: transform 300ms var(--ease-out);
-    }
-    .mov .palco-rota::before { content: ''; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: var(--fio-forte); }
-    .mov .palco-rota li {
-      position: relative; width: 13px; height: 13px; border: 1.5px solid var(--fio-forte); border-radius: 50%; background: var(--fundo);
-      transition: background-color 200ms ease, border-color 200ms ease, scale 300ms var(--ease-out);
-    }
-    .mov .palco-rota li[data-ativa] { background: var(--texto); border-color: var(--texto); scale: 1.15; }
 
     /* ===== 4. os apps voam pra dentro do Instalador ===== */
     .mov main { overflow-x: clip; } /* o que voa de fora não abre rolagem de lado (clip não quebra o sticky do palco) */

@@ -19,7 +19,7 @@
   var abre = $('[data-abre]');
   var pintura = $('[data-paralaxe]');
   var faixa = $('.faixa-rota');
-  var palco = $('[data-palco]');
+  var palco = null; // rodada 4: sem cena presa (o [data-palco] fica no HTML só como caixa, sem movimento)
   var salas = palco ? $$('[data-sala]', palco) : [];
   var palcoRota = palco ? palco.querySelector('.palco-rota') : null;
   var pontos = palco ? $$('.palco-rota li', palco) : [];
