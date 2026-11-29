@@ -11,6 +11,12 @@ import '../styles/movimento.css';
 const LETRAS = [...'Incipit'];
 // título do topo quebrado em palavras pra entrar uma de cada vez; o h1 guarda a frase inteira no aria-label
 const TITULO = [{ t: 'A' }, { t: 'casa' }, { t: 'onde' }, { t: 'tudo' }, { t: 'começa!', em: true }];
+// no celular cada app aparece com o print da versão de celular dele (o Play, que não tem, com o recorte legível da tela de Clipes)
+const CELULAR: Record<string, { src: string; w: number; h: number; alt: string }> = {
+  hub: { src: '/img/hub-celular-780.webp', w: 780, h: 1068, alt: 'Incipit Hub numa empresa de demonstração: no computador, a tela Trabalhos com as colunas A fazer, Andando e Feito; no celular, o Início com a agenda do dia' },
+  code: { src: '/img/code-celular-780.webp', w: 780, h: 1048, alt: 'Incipit Code: no computador, o Construtor fazendo a página de uma padaria de exemplo; no celular, o prédio com o Organizador, o Redator e o Pesquisador esperando sua resposta' },
+  play: { src: '/img/play-celular-410.webp', w: 323, h: 289, alt: 'Incipit Play: no computador, a tela de Clipes com o atalho Alt+F8 pronto pra clipar; no celular, o clipe do PS5 guardado, com o botão Assistir' },
+};
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Incipit House', url: 'https://incipithouse.com.br', slogan: SITE.slogan },
@@ -55,7 +61,7 @@ const jsonLd = [
     <ol class="palco-rota" aria-hidden="true">{APPS.map(() => <li></li>)}</ol>
     {APPS.map((a) => (
       <article class="sala entra" aria-labelledby={`t-${a.id}`} data-sala>
-        <PrintGrande print={a.casaH && a.print ? a.print : a.casa} alt={a.casaH ? a.printAlt : a.casaAlt} w={a.w} h={a.casaH && a.print ? a.h : (a.casaH ?? a.h)} />
+        <PrintGrande print={a.casaH && a.print ? a.print : a.casa} alt={CELULAR[a.id].alt} w={a.w} h={a.casaH && a.print ? a.h : (a.casaH ?? a.h)} celular={CELULAR[a.id]} />
         <div class="sala-texto">
           <p class="etiqueta">{a.emBreve ? 'Em breve' : 'Instala agora'}</p>
           <h3 class="titulo-sala" id={`t-${a.id}`}>{a.nome}</h3>
