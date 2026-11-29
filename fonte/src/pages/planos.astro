@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import BotaoBaixar from '../components/BotaoBaixar.astro';
+import CenaFinal from '../components/CenaFinal.astro';
+import { srcset } from '../apps';
+import Contato from '../components/Contato.astro';
+import { VENDA } from '../config';
+---
+<Base title="Planos · Incipit House" description="O grátis é completo de verdade. O Vitalício do Incipit Code custa R$ 497 nas 200 primeiras licenças e R$ 697 depois, pago uma vez. Sem assinatura.">
+  <section class="abre caixa">
+    <div class="abre-grade">
+      <div class="abre-texto rota">
+        <h1 class="titulo-topo parada">O grátis é <em>completo.</em></h1>
+        <p class="apoio">Quem quiser mais paga uma vez e fica com a licença. Sem assinatura.</p>
+      </div>
+      <div class="abre-acao rota"><BotaoBaixar /></div>
+      <div class="abre-imagem batente">
+        <img src="/img/04-frentes-1600.webp" srcset={srcset('04-frentes', 800, 1600)} sizes="(max-width: 860px) 100vw, 58vw"
+          width="1600" height="900" alt="" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao caixa" aria-label="Os planos">
+    <ul class="lista">
+      <li id="gratis">
+        <div class="plano">
+          <div><h2 class="h3-plano">Grátis</h2><p class="preco">R$ 0</p></div>
+          <div>
+            <p class="resumo">Pra trabalhar a sério desde o primeiro dia.</p>
+            <ul>
+              <li>Incipit Code com ajudantes sem limite, tela dividida e fala virando texto no seu computador</li>
+              <li>Até 2 esteiras com rotina de horário e 3 modelos de esteira de amostra</li>
+              <li>Incipit Hub com a Central de uma empresa e o menu do Incipit Code (em breve)</li>
+              <li>Incipit Play inteiro</li>
+              <li>Tudo roda no seu computador</li>
+            </ul>
+          </div>
+          <a class="bt" href="/baixar">Baixar grátis</a>
+        </div>
+      </li>
+      <li id="vitalicio">
+        <div class="plano">
+          <div>
+            <h2 class="h3-plano">Vitalício</h2>
+            <p class="preco" data-preco="code">R$ 497</p><p class="preco-depois" data-preco-depois="code">nas 200 primeiras licenças; depois, R$ 697</p>
+          </div>
+          <div>
+            <p class="resumo">Incipit Code, pago uma vez. O preço de fundador vale pras primeiras 200 licenças.</p>
+            <ul>
+              <li>Esteiras com rotina de horário sem limite</li>
+              <li>Até 3 computadores seus ao mesmo tempo</li>
+              <li>Todas as atualizações da versão 1; a versão 2 sai com desconto pra quem já tem</li>
+              <li>Pacotes de modelos à parte, de R$ 97 a R$ 197 cada</li>
+            </ul>
+            <p class="nota-plano">Hub e o combo dos dois: preço em breve.</p>
+          </div>
+          {VENDA.ligada ? <a class="bt bt-atalho" href="#comprar">Comprar</a> : <a class="bt" href="#comprar">Quero o vitalício</a>}
+        </div>
+      </li>
+      <li id="enterprise">
+        <div class="plano">
+          <div><h2 class="h3-plano">Enterprise</h2><p class="preco">Por contrato</p></div>
+          <div>
+            <p class="resumo">Pra empresa que põe o time inteiro nos apps.</p>
+            <ul>
+              <li>Tudo liberado, sem selo de plano</li>
+              <li>Registro do que foi pedido aos ajudantes, guardado na empresa</li>
+              <li>Implantação e suporte com prazo</li>
+              <li>A empresa escolhe quando aplicar cada atualização</li>
+            </ul>
+          </div>
+          <a class="bt" href="/empresas">Para empresas</a>
+        </div>
+      </li>
+    </ul>
+    {VENDA.ligada ? (
+      <div class="dois comprar" id="comprar">
+        <div>
+          <h2 class="titulo-secao">Quero o <em>vitalício.</em></h2>
+          <p class="texto-secao">Você paga no Mercado Pago, com Pix ou cartão em até 12x. Assim que aprova, a chave aparece na tela e o app ativa com ela ou com o e-mail da compra. Tem 7 dias pra desistir com o dinheiro de volta.</p>
+        </div>
+        <div class="comprar-caixa">
+          <button class="bt bt-forte" type="button" data-comprar="code" data-rotulo-preco="code">Comprar o vitalício</button>
+          <p class="meta" data-compra-status role="status" aria-live="polite"></p>
+          <p class="meta">Pagamento processado pelo Mercado Pago. A Incipit não vê nem guarda o número do seu cartão.</p>
+        </div>
+      </div>
+    ) : (
+      <div class="dois comprar" id="comprar">
+        <div>
+          <h2 class="titulo-secao">Quero o <em>vitalício.</em></h2>
+          <p class="texto-secao">Por enquanto a licença sai numa conversa com a gente. O botão abre o seu e-mail com a mensagem pronta, e você confere antes de mandar.</p>
+        </div>
+        <div><Contato assunto="Licença vitalícia do Incipit Code" /></div>
+      </div>
+    )}
+    <p class="nota">O Claude de cada pessoa é contratado à parte, direto com a Anthropic. Nada dele é cobrado pelo Incipit.</p>
+  </section>
+
+  {VENDA.ligada && <script src="/js/compra.js" defer></script>}
+  <CenaFinal pintura="03-empresa"><Fragment slot="titulo">Comece pelo <em>grátis.</em></Fragment>Ele é completo. Quando quiser mais, o vitalício está aqui.</CenaFinal>
+</Base>

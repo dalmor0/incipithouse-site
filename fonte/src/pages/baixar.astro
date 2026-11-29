@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTATO, DOWNLOAD, META_DOWNLOAD, OUTROS_SISTEMAS } from '../config';
+import { srcset } from '../apps';
+---
+<Base title="Baixar o Incipit Instalador · Incipit House" description="Baixe o Incipit Instalador pra Windows 10 e 11 e veja o que aparece na tela até o Code abrir.">
+  <section class="abre caixa">
+    <div class="abre-grade">
+      <div class="abre-texto rota">
+        <h1 class="titulo-topo parada">Baixar o <em>Instalador.</em></h1>
+        <p class="apoio">Um arquivo só, {DOWNLOAD.arquivo}. Ele instala na sua conta do Windows, sem pedir administrador.</p>
+      </div>
+      <div class="abre-acao rota">
+        {DOWNLOAD.url ? (
+          <>
+            <a class="bt bt-forte" href={DOWNLOAD.url}>Baixar {DOWNLOAD.arquivo}</a>
+            <p class="meta">{META_DOWNLOAD}{DOWNLOAD.versao ? ` · versão ${DOWNLOAD.versao}` : ''}</p>
+            <p class="meta outros-sistemas">{OUTROS_SISTEMAS}</p>
+          </>
+        ) : (
+          <p class="pendente"><strong>Lugar marcado:</strong> o botão de baixar o {DOWNLOAD.arquivo} entra aqui quando o repositório de versões abrir. {META_DOWNLOAD}.</p>
+        )}
+      </div>
+      <div class="abre-imagem batente">
+        <img src="/img/05-andando-1600.webp" srcset={srcset('05-andando', 800, 1600)} sizes="(max-width: 860px) 100vw, 58vw"
+          width="1600" height="900" alt="" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao caixa entra" aria-labelledby="t-passos">
+    <h2 class="titulo-secao" id="t-passos">Do download <em>ao Code.</em></h2>
+    <ol class="passos">
+      <li>
+        <h3>Se o navegador segurar o download</h3>
+        <p>O Edge pode dizer que o {DOWNLOAD.arquivo} "não é baixado com frequência" e deixar o arquivo parado, e aí clicar nele não faz nada. Passe o mouse no download, clique em <span class="tecla">...</span>, depois em <span class="tecla">Manter</span>, <span class="tecla">Mostrar mais</span> e <span class="junto"><span class="tecla">Manter mesmo assim</span>.</span> Se aparecer "É preciso ter permissão para fazer o download", baixe de novo: quase sempre é o antivírus conferindo o arquivo na hora.</p>
+      </li>
+      <li>
+        <h3>Abra o arquivo que baixou</h3>
+        <p>Ele fica na pasta Downloads. Dois cliques no {DOWNLOAD.arquivo}.</p>
+      </li>
+      <li>
+        <h3>Se o Windows disser "O Windows protegeu o computador"</h3>
+        <p>O arquivo ainda não tem o certificado de editor do Windows, então o Windows não reconhece quem fez. Clique em <span class="tecla">Mais informações</span> e depois em <span class="junto"><span class="tecla">Executar assim mesmo</span>.</span></p>
+      </li>
+      <li>
+        <h3>Clique em Abrir o Incipit</h3>
+        <p>No fim, o instalador mostra "Incipit instalado". Clique em <span class="tecla">Abrir o Incipit</span> e ele abre na tela Seus apps. Um clique instala o Code e outro instala o Play. O Hub aparece como em breve e entra do mesmo jeito quando sair.</p>
+      </li>
+    </ol>
+    <p class="nota">Se o Windows 11 disser que "o controle inteligente de aplicativos bloqueou um aplicativo", esse computador está com uma proteção que só abre programa com a assinatura digital do fornecedor, e esta versão do Incipit ainda não tem. Nesse computador ele não abre por enquanto. Escreva pra <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> que avisamos quando a versão assinada sair.</p>
+    {DOWNLOAD.sha256 ? (
+      <p class="nota">Pra conferir que o arquivo é o nosso, o SHA-256 dele é <code>{DOWNLOAD.sha256}</code>.</p>
+    ) : (
+      <p class="pendente"><strong>Lugar marcado:</strong> o SHA-256 do arquivo entra aqui junto com o link, pra quem quiser conferir que o arquivo é o nosso.</p>
+    )}
+  </section>
+</Base>

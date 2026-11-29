@@ -1,0 +1,28 @@
+---
+// Topo da página de app (mock A-app): etiqueta, título, lista quieta na rota e botão à esquerda; a pintura no
+// batente em degrau à direita. O print real vem logo abaixo, grande, na porta (DECISOES.md, rodada 3 da leitura do dono).
+import BotaoBaixar from './BotaoBaixar.astro';
+import PrintGrande from './PrintGrande.astro';
+import { srcset, type App } from '../apps';
+interface Props { app: App; itens: string[]; legenda: string }
+const { app, itens, legenda } = Astro.props;
+---
+<section class="abre caixa abre-app">
+  <div class="abre-grade">
+    <div class="abre-texto">
+      <p class="etiqueta">{app.nome}{app.emBreve ? ' · Em breve' : ''}</p>
+      <h1 class="titulo-topo titulo-app"><slot /></h1>
+    </div>
+    <ul class="itens rota abre-lista">
+      {itens.map((i) => <li class="parada">{i}</li>)}
+    </ul>
+    <div class="abre-acao"><BotaoBaixar /></div>
+    <div class="abre-imagem batente">
+      <img src={`/img/${app.pintura}-1600.webp`} srcset={srcset(app.pintura, 800, 1600)} sizes="(max-width: 860px) 100vw, 58vw"
+        width="1600" height="900" alt="" fetchpriority="high" decoding="async" />
+    </div>
+  </div>
+</section>
+<section class="caixa secao-print">
+  <PrintGrande print={app.print ?? ''} alt={app.printAlt} legenda={legenda} />
+</section>

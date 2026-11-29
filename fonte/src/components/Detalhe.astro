@@ -1,0 +1,22 @@
+---
+// Um bloco de prova: print real grande de um lado, o que ele mostra do outro.
+import PrintGrande from './PrintGrande.astro';
+import { linkBaixar } from '../config';
+interface Props { print: string; alt: string; titulo: string; inverte?: boolean; w?: number; h?: number }
+const { print, alt, inverte = false, w = 1280, h = 800 } = Astro.props;
+---
+<section class="secao caixa entra detalhe">
+  <div class:list={['dois', { 'dois-inv': inverte }]}>
+    {inverte && (
+      <PrintGrande print={print} alt={alt} w={w} h={h} />
+    )}
+    <div>
+      <h2 class="titulo-secao" set:html={Astro.props.titulo} />
+      <p class="texto-secao"><slot /></p>
+      <a class="bt acao-secao" href={linkBaixar()}>Baixar o Instalador</a>
+    </div>
+    {!inverte && (
+      <PrintGrande print={print} alt={alt} w={w} h={h} />
+    )}
+  </div>
+</section>

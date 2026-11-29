@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Contato from '../components/Contato.astro';
+import { srcset } from '../apps';
+const beneficios: [string, string][] = [
+  ['Tudo liberado', 'Code e Hub sem selo de plano nem tela de assinatura, pra cada pessoa do time.'],
+  ['Registro do que foi pedido', 'O que cada um pediu aos ajudantes fica guardado na empresa, com busca e alerta pro dono.'],
+  ['O dado é da empresa', 'Mora nos computadores e no servidor de vocês. A Incipit não vê nada por padrão.'],
+  ['Implantação e suporte', 'A gente instala, configura com o time e atende com prazo combinado.'],
+  ['Atualização no seu tempo', 'A gente testa antes e a empresa escolhe quando aplicar.'],
+];
+---
+<Base title="Para empresas · Incipit House" description="Incipit Enterprise: os apps da família liberados pro time inteiro, com o registro do que foi pedido guardado na empresa, implantação e suporte com prazo.">
+  <section class="abre caixa">
+    <div class="abre-grade">
+      <div class="abre-texto">
+        <p class="etiqueta">Incipit Enterprise</p>
+        <h1 class="titulo-topo titulo-app">O time inteiro, com o dado <em>em casa.</em></h1>
+        <p class="apoio">Os apps da família liberados pra todo mundo da empresa, com a gente do lado na implantação.</p>
+      </div>
+      <div class="abre-acao"><a class="bt bt-forte" href="#falar">Falar com a gente</a></div>
+      <div class="abre-imagem batente">
+        <img src="/img/07-resolver-1600.webp" srcset={srcset('07-resolver', 800, 1600)} sizes="(max-width: 860px) 100vw, 58vw"
+          width="1600" height="900" alt="" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao caixa entra" aria-labelledby="t-ent">
+    <div class="dois">
+      <h2 class="titulo-secao" id="t-ent">O que vem no <em>contrato.</em></h2>
+      <dl class="req">
+        {beneficios.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao caixa entra" id="falar" aria-labelledby="t-falar">
+    <div class="dois">
+      <div>
+        <h2 class="titulo-secao" id="t-falar">Falar com <em>a gente.</em></h2>
+        <p class="texto-secao">Conte o tamanho do time e o que vocês fazem. Nada sai sozinho: o botão abre o seu e-mail com a mensagem pronta, e você confere antes de mandar.</p>
+      </div>
+      <div><Contato /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,74 @@
+---
+// Volta do Mercado Pago (back_url). O estado vem do servidor de licença pelo /js/compra.js; sem a venda ligada,
+// a página explica e manda pros planos. noindex: é página de cada compra, não de busca.
+import Base from '../layouts/Base.astro';
+import { VENDA, CONTATO } from '../config';
+---
+<Base title="Sua compra · Incipit House" description="Estado da sua compra da licença vitalícia." noindex>
+  <section class="abre caixa">
+    <div class="compra" data-compra aria-busy="true">
+      {VENDA.ligada ? (
+        <>
+          <div data-estado="carregando">
+            <h1 class="titulo-topo">Conferindo a <em>compra.</em></h1>
+            <p class="apoio">Um instante.</p>
+          </div>
+          <div data-estado="pago" hidden>
+            <h1 class="titulo-topo">Compra <em>aprovada.</em></h1>
+            <p class="apoio"><span data-produto></span>, <span data-valor></span>. A licença é sua.</p>
+            <div class="chave-caixa">
+              <p class="rotulo-chave">Sua chave</p>
+              <p class="chave" data-chave></p>
+              <button class="bt bt-pequeno" type="button" data-copiar>Copiar a chave</button>
+            </div>
+            <h2 class="titulo-secao">Pra ativar</h2>
+            <ol class="passos-compra">
+              <li>Abra o Incipit Code e vá em Configurações, Licença.</li>
+              <li>Em "Já comprei", cole a chave e toque em Ativar neste computador.</li>
+              <li>Sem a chave à mão? Use o e-mail da compra e o número <b data-numero></b>, que também está no recibo do Mercado Pago.</li>
+            </ol>
+            <p class="meta">Se a compra foi aberta pelo próprio app, ele já ativou sozinho. A licença vale em até 3 computadores seus e funciona sem internet depois de ativada. Guarde a chave: esta página não fica salva.</p>
+          </div>
+          <div data-estado="aguardando" hidden>
+            <h1 class="titulo-topo">Esperando o <em>pagamento.</em></h1>
+            <p class="espera" aria-hidden="true"><span></span></p>
+            <p class="apoio">Pagou com Pix? A aprovação chega em segundos e esta página muda sozinha. Cartão em análise pode levar alguns minutos.</p>
+            <p class="meta">Pode fechar e voltar depois pelo mesmo link. O Pix gerado vale por 30 minutos.</p>
+          </div>
+          <div data-estado="recusado" hidden>
+            <h1 class="titulo-topo">Pagamento <em>recusado.</em></h1>
+            <p class="apoio">Nada foi cobrado. Dá pra tentar de novo com outro cartão ou com Pix.</p>
+            <a class="bt bt-forte" href="/planos#comprar">Tentar de novo</a>
+          </div>
+          <div data-estado="vencido" hidden>
+            <h1 class="titulo-topo">Essa compra <em>venceu.</em></h1>
+            <p class="apoio">O pagamento não chegou em 30 minutos. Nada foi cobrado. É só abrir uma compra nova.</p>
+            <a class="bt bt-forte" href="/planos#comprar">Comprar de novo</a>
+          </div>
+          <div data-estado="reembolsado" hidden>
+            <h1 class="titulo-topo">Compra <em>devolvida.</em></h1>
+            <p class="apoio">O valor foi devolvido e a licença foi desligada. O app segue no Grátis, sem perder nada seu.</p>
+          </div>
+          <div data-estado="sem-link" hidden>
+            <h1 class="titulo-topo">Não achamos essa <em>compra.</em></h1>
+            <p class="apoio">O link precisa estar inteiro, do jeito que o Mercado Pago devolveu. Já pagou e perdeu a chave? No app, em Licença, use o e-mail da compra e o número que está no recibo do Mercado Pago.</p>
+            <a class="bt bt-forte" href="/planos">Ver os planos</a>
+          </div>
+          <div data-estado="erro" hidden>
+            <h1 class="titulo-topo">Sem resposta <em>agora.</em></h1>
+            <p class="apoio"><span data-erro-texto></span> Esta página tenta de novo sozinha.</p>
+            <p class="meta">Se pagou, a licença não se perde: a chave também chega pelo app com o e-mail e o número da compra. Dúvida: <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.</p>
+          </div>
+          <noscript><p class="apoio">Esta página precisa de JavaScript pra mostrar a chave. No app, em Licença, ative com o e-mail da compra e o número do recibo do Mercado Pago.</p></noscript>
+        </>
+      ) : (
+        <div>
+          <h1 class="titulo-topo">A compra pelo site <em>ainda não abriu.</em></h1>
+          <p class="apoio">Por enquanto a licença vitalícia sai numa conversa com a gente.</p>
+          <a class="bt bt-forte" href="/planos#comprar">Ver como comprar</a>
+        </div>
+      )}
+    </div>
+  </section>
+  {VENDA.ligada && <script src="/js/compra.js" defer></script>}
+</Base>

@@ -1,0 +1,13 @@
+---
+// Print real do app, grande e inteiro, numa moldura escura com lintel em degrau (a porta que abre pro app).
+import { srcset } from '../apps';
+interface Props { print: string; alt: string; w?: number; h?: number; legenda?: string; prioridade?: boolean }
+const { print, alt, w = 1280, h = 800, legenda, prioridade = false } = Astro.props;
+---
+<figure class="porta-print">
+  <div class:list={['porta-moldura', { larga: w / h > 1.5 && w / h < 2 }]}>
+    <img src={`/img/${print}-1280.webp`} srcset={srcset(print, 640, 1280)} sizes="(max-width: 860px) 100vw, 1100px"
+      width={w} height={h} alt={alt} loading={prioridade ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  {legenda && <figcaption class="legenda">{legenda}</figcaption>}
+</figure>

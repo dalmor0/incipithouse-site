@@ -1,0 +1,13 @@
+---
+// "Falar com a gente": abre o e-mail da pessoa com a mensagem pronta. Nada é guardado no site.
+// Só e-mail: a Incipit House não tem WhatsApp (Gustavo, 17/11).
+import { CONTATO } from '../config';
+interface Props { assunto?: string }
+const { assunto = 'Incipit Enterprise pra minha empresa' } = Astro.props;
+const texto = `Olá! Quero conversar sobre: ${assunto}.`;
+const mailto = `mailto:${CONTATO.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`;
+---
+<div class="contato-bts">
+  <a class="bt bt-forte" href={mailto}>Mandar e-mail</a>
+</div>
+<p class="meta">{CONTATO.email}</p>

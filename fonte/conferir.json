@@ -1,0 +1,17 @@
+{
+  "_leia": "Estados pra SITES/ferramentas/conferir.py. Site de tema único escuro: rodar com --temas escuro. Alvo: o build servido pelo astro preview (pnpm build && pnpm preview).",
+  "estados": [
+    { "nome": "inicio" },
+    { "nome": "inicio-semjs", "semjs": true },
+    { "nome": "menu-celular", "tela": true, "passos": [{ "js": "var m=document.querySelector('.menu-cel'); if(m && getComputedStyle(m).display!=='none') m.open=true" }] },
+    { "nome": "hub", "passos": [{ "ir": "/hub" }] },
+    { "nome": "code", "passos": [{ "ir": "/code" }] },
+    { "nome": "play", "passos": [{ "ir": "/play" }] },
+    { "nome": "planos", "passos": [{ "ir": "/planos" }] },
+    { "nome": "empresas", "passos": [{ "ir": "/empresas" }] },
+    { "nome": "baixar", "passos": [{ "ir": "/baixar" }] },
+    { "nome": "privacidade", "passos": [{ "ir": "/privacidade" }] },
+    { "nome": "termos", "passos": [{ "ir": "/termos" }] },
+    { "nome": "404", "passos": [{ "ir": "/nao-existe" }] }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import AppTopo from '../components/AppTopo.astro';
+import Detalhe from '../components/Detalhe.astro';
+import Requisitos from '../components/Requisitos.astro';
+import CenaFinal from '../components/CenaFinal.astro';
+import { APPS, ldApp } from '../apps';
+import { CODIGO_PLAY } from '../config';
+const app = APPS.find((a) => a.id === 'play')!;
+---
+<Base title="Incipit Play · Seu console na tela do computador" description="Jogue o seu PlayStation, Xbox ou Switch no computador e guarde os melhores lances num atalho. Código aberto, baseado no chiaki-ng. Grátis, pra Windows 10 e 11." jsonLd={[ldApp(app)]}>
+  <AppTopo app={app} itens={[
+    'PlayStation pelo Remote Play, na sua rede',
+    'Xbox na janela oficial da Microsoft',
+    'Switch pela placa de captura, em tela cheia',
+    'Alt+F8 guarda os últimos 90 segundos do jogo',
+    'Edição automática dos clipes: em breve',
+  ]} legenda="Clipes: o Alt+F8 já guarda os últimos segundos do jogo do PS5. A edição automática dos clipes chega em breve.">Seu console na tela do <em>computador.</em></AppTopo>
+
+  <Detalhe print="play-playstation" w={1280} h={480} titulo="O PS5 aparece <em>sozinho.</em>"
+    alt="Aba PlayStation do Incipit Play: um PS5 da rede achado, em repouso, com os botões PIN do console e Jogar">
+    O Play procura o PlayStation da sua rede, ligado ou em repouso, e um clique em Jogar abre o console na tela. O Xbox abre no Remote Play oficial da Microsoft, numa janela só dele; o login acontece na Microsoft, nunca aqui.
+  </Detalhe>
+
+  <Requisitos linhas={[
+    ['Sistema', 'Windows 10 e 11'],
+    ['PlayStation', 'PS5 ou PS4 na mesma rede, com o Remote Play ligado no console'],
+    ['Xbox', 'Sua conta da Microsoft, com o console ligado pro jogo remoto'],
+    ['Switch', 'Uma placa de captura USB ligada no computador'],
+  ]}>
+    <p class="nota">
+      O Incipit Play é código aberto, baseado no <a href="https://github.com/streetpea/chiaki-ng" rel="noopener" class="junto">chiaki-ng</a>, sob a licença AGPL-3.0.{' '}
+      {CODIGO_PLAY ? <a href={CODIGO_PLAY} rel="noopener">Ver o código do Incipit Play.</a> : null}{' '}
+      PlayStation, Xbox e Nintendo Switch são marcas dos seus donos; o Incipit Play não tem ligação com eles.
+    </p>
+    {!CODIGO_PLAY && <p class="nota">Pra receber o código-fonte do Incipit Play, escreva pra <a href="mailto:contato@incipithouse.com.br">contato@incipithouse.com.br</a>.</p>}
+  </Requisitos>
+
+  <CenaFinal pintura="05-andando"><Fragment slot="titulo">Bora jogar <em>no computador.</em></Fragment>Baixe o Instalador e, na tela Seus apps, clique em Instalar no Incipit Play.</CenaFinal>
+</Base>
