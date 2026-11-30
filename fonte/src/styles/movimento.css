@@ -75,7 +75,7 @@ html:not(.js) .abas-caixa { display: none; }
 .app { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; align-items: center; align-content: center; }
 .app + .app { margin-top: 96px; }
 .app-estado { font: 500 13px/1.2 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--destaque); }
-.app-estado.espera { color: var(--espera); }
+.app-estado.app-estado-breve { color: var(--espera); }
 .app-nome { margin-top: 14px; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.02; letter-spacing: -0.035em; }
 .app-linha { margin-top: 16px; font-size: 18px; line-height: 1.55; color: var(--texto-2); text-wrap: pretty; }
 .app-extra { margin-top: 10px; font-size: 15px; color: var(--texto-2); }
@@ -136,7 +136,7 @@ html:not(.js) .abas-caixa { display: none; }
   .painel-icone { width: 40px; height: 40px; }
   .painel-texto { font-size: 14px; }
   .painel-texto strong { font-size: 16px; }
-  .painel-bt { min-height: 36px; padding: 0 12px; font-size: 14px; }
+  .painel-bt { min-height: 44px; padding: 0 14px; font-size: 14px; }
 
   .h-apps { padding: 72px 0 96px; }
   .palco-apps { margin-top: 28px; }
@@ -194,3 +194,9 @@ html:not(.js) .abas-caixa { display: none; }
 [data-rodizio][data-parado] .tempo { visibility: hidden; }
 /* sem .mov (movimento reduzido, ou o movimento.js não confirmou), o que o JS escreveu na linha não vale mais */
 html:not(.mov) .painel, html:not(.mov) [data-paralaxe] { opacity: 1 !important; transform: none !important; }
+
+/* celular estreito: o botão de cada linha do painel desce pra baixo do texto (a frase não vira uma palavra por linha) */
+@media (max-width: 420px) {
+  .painel-linha { grid-template-columns: 40px minmax(0, 1fr); row-gap: 10px; }
+  .painel-bt { grid-column: 2; justify-self: start; }
+}

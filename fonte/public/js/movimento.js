@@ -121,15 +121,16 @@
       var p = m.pEnt;
       // a câmera vai até a porta (0 a 0,55) e a pintura some atrás da luz (0,48 a 0,68)
       var c = emIn(clamp(p / 0.55, 0, 1));
-      cam.style.transform = 'scale(' + (1 + 2.6 * c).toFixed(4) + ')';
+      cam.style.transform = 'scale(' + (1 + 1.9 * c).toFixed(4) + ')';
       cam.style.opacity = (1 - clamp((p - 0.48) / 0.2, 0, 1)).toFixed(3);
       // a luz da porta acende e apaga em volta da troca
-      var sobe = clamp((p - 0.26) / 0.22, 0, 1), desce = clamp((p - 0.56) / 0.2, 0, 1);
+      var sobe = clamp((p - 0.22) / 0.22, 0, 1), desce = clamp((p - 0.56) / 0.2, 0, 1);
       luz.style.opacity = (sobe * (1 - desce)).toFixed(3);
       // o painel nasce na porta e cresce até o lugar dele (0,40 a 0,74)
       var t = emOut(clamp((p - 0.4) / 0.34, 0, 1));
       var dx = (PORTA.x - 0.5) * L * (1 - t), dy = (PORTA.y - 0.5) * A * (1 - t);
-      painel.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + (0.04 + 0.96 * t).toFixed(4) + ')';
+      var cresce = 1 + 0.06 * clamp((p - 0.74) / 0.26, 0, 1); // no fim da cena o painel ainda chega mais perto: a tela nunca fica parada enquanto o dedo desce
+      painel.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + ((0.04 + 0.96 * t) * cresce).toFixed(4) + ')';
       painel.style.opacity = clamp((p - 0.4) / 0.08, 0, 1).toFixed(3);
     }
   };

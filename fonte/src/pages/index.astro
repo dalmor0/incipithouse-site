@@ -139,7 +139,7 @@ const ICONE: Record<string, string> = {
         {APPS.map((a, i) => (
           <div class="app" role="tabpanel" id={`app-${a.id}`} aria-labelledby={`aba-${a.id}`} data-app data-ativo={i === 0 ? '' : undefined}>
             <div class="app-texto">
-              <p class:list={['app-estado', { espera: a.espera }]}>{a.estado}</p>
+              <p class:list={['app-estado', { 'app-estado-breve': a.espera }]}>{a.estado}</p>
               <h3 class="app-nome">{a.nome}</h3>
               <p class="app-linha">{a.texto}</p>
               {a.extra && <p class="app-extra">{a.extra}</p>}
@@ -150,7 +150,7 @@ const ICONE: Record<string, string> = {
                 <source media="(max-width: 860px)" type="image/avif" srcset={a.cel.avif} width={a.cel.w} height={a.cel.h} />
                 <source media="(max-width: 860px)" srcset={a.cel.webp} width={a.cel.w} height={a.cel.h} />
                 <img src={`/img/${a.pc.n}-1280.webp`} srcset={`/img/${a.pc.n}-640.webp 640w, /img/${a.pc.n}-1280.webp 1280w`} sizes="(max-width: 860px) 100vw, 760px"
-                  width={a.pc.w} height={a.pc.h} alt={a.alt} decoding="async" />
+                  width={a.pc.w} height={a.pc.h} alt={a.alt} />
               </picture>
             </div>
           </div>
@@ -168,7 +168,7 @@ const ICONE: Record<string, string> = {
       </div>
       <div class="h-instalador-pintura">
         <img class="lqip-07-resolver" src="/img/07-resolver-1600.webp" srcset={ss('07-resolver', 'webp')} sizes="(max-width: 860px) 100vw, 50vw"
-          width="1600" height="900" alt="" decoding="async" />
+          width="1600" height="900" alt="" />
       </div>
     </div>
   </section>

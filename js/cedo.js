@@ -1,5 +1,5 @@
-// Protótipo animado: roda antes do primeiro quadro (sem defer). Liga o CSS de movimento já armado, pra o palco dos
-// apps não pular de tamanho quando o movimento.js chega. Se o movimento.js não confirmar até o load, desarma tudo.
+// incipithouse.com.br · roda antes do primeiro quadro (sem defer). Liga as abas (.js) e, se o movimento é permitido,
+// arma o CSS de movimento (.mov). Se o movimento.js não confirmar até o load, desarma o movimento e a página fica parada.
 (function () {
   var h = document.documentElement;
   h.classList.add('js');
