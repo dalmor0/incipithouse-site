@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import AppTopo from '../components/AppTopo.astro';
+import Detalhe from '../components/Detalhe.astro';
+import Requisitos from '../components/Requisitos.astro';
+import CenaFinal from '../components/CenaFinal.astro';
+import { APPS, ldApp } from '../apps';
+const app = APPS.find((a) => a.id === 'hub')!;
+---
+<Base title="Incipit Hub · A porta da sua empresa" description="O Incipit Hub é a central da sua empresa no computador: o que está andando, o que espera decisão e quem está em cada mesa. Grátis, pra Windows 10 e 11." jsonLd={[ldApp(app)]}>
+  <AppTopo app={app} itens={[
+    'A porta e a Central da empresa, com o que importa hoje',
+    'Quem usa o Incipit Code vê dali os terminais abertos e manda mensagem pra eles',
+    'Abre no celular, dentro da sua própria rede',
+    'Com o logo, as cores e o nome da sua empresa',
+  ]} legenda="Início do Hub numa empresa de demonstração: a agenda do dia, o que vence hoje e o atendimento.">A porta da sua <em>empresa.</em></AppTopo>
+
+  <Detalhe print="hub-atendimento" titulo="As conversas da empresa <em>num lugar só.</em>" w={1440} h={900}
+    alt="Tela Atendimento do Incipit Hub numa empresa de demonstração: conversas do WhatsApp, Instagram, TikTok e e-mail, a ficha do cliente e o rascunho da resposta">
+    WhatsApp, Instagram, TikTok e e-mail na mesma fila, com a ficha de quem escreveu e um rascunho de resposta pra você ajustar antes de mandar.
+  </Detalhe>
+
+  <Requisitos linhas={[
+    ['Sistema', 'Windows 10 e 11'],
+    ['Plano', 'Vai no grátis, com a Central de uma empresa'],
+    ['Onde fica o dado', 'No seu computador. A Incipit não vê nada'],
+    ['Como instala', 'Em breve, pelo Incipit Instalador, na sua conta do Windows'],
+  ]} />
+
+  <CenaFinal pintura="04-frentes"><Fragment slot="titulo">A empresa inteira <em>numa tela.</em></Fragment>O Hub chega em breve ao Instalador. Baixe o Instalador agora e comece pelo Code.</CenaFinal>
+</Base>

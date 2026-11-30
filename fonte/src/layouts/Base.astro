@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import PortaI from '../components/PortaI.astro';
+import { SITE, linkBaixar, VENDA } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  og?: string;
+  jsonLd?: Record<string, unknown>[];
+  movimento?: boolean; // protótipo animado: marca o <html> com .js antes do primeiro quadro
+}
+const { title, description, noindex = false, og = '/img/og.jpg', jsonLd = [], movimento = false } = Astro.props;
+const caminho = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(caminho, Astro.site).toString();
+const ogImage = new URL(og, Astro.site).toString();
+const ano = new Date().getFullYear();
+// a página de planos e a de compra conversam com o servidor de licença: só ele entra no connect-src
+const connect = VENDA.ligada ? `'self' ${new URL(VENDA.api).origin}` : "'self'";
+const csp = `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src ${connect}; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'`;
+const menu = [
+  { href: '/#apps', nome: 'Apps', ativo: ['/hub', '/code', '/play'].includes(caminho) },
+  { href: '/planos', nome: 'Planos', ativo: caminho === '/planos' },
+  { href: '/empresas', nome: 'Para empresas', ativo: caminho === '/empresas' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* GitHub Pages não deixa pôr cabeçalho: a CSP vai por meta (frame-ancestors só vale em cabeçalho) */}
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    {VENDA.ligada && <meta name="incipit-licenca" content={VENDA.api} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fontes/young-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#111318" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {/* dado estático; o replace impede que um "</script>" feche a tag */}
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replaceAll('<', '\\' + 'u003c')} />)}
+    {movimento && <script is:inline src="/js/cedo.js"></script>}
+    <script src="/js/site.js" defer></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular pro conteúdo</a>
+    <header class="cabeca">
+      <div class="caixa">
+        <a class="marca" href="/" aria-label="Incipit, página inicial"><PortaI id="porta-topo" />Incipit</a>
+        <nav aria-label="Principal">
+          {menu.map((m) => <a href={m.href} aria-current={m.ativo ? 'page' : undefined}>{m.nome}</a>)}
+        </nav>
+        <a class="bt bt-pequeno bt-baixar-topo" href={linkBaixar()}>Baixar</a>
+        <details class="menu-cel">
+          <summary class="bt bt-pequeno">Menu</summary>
+          <div class="menu-gaveta">
+            {menu.map((m) => <a href={m.href} aria-current={m.ativo ? 'page' : undefined}>{m.nome}</a>)}
+            <a class="bt bt-pequeno" href={linkBaixar()}>Baixar o Instalador</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main id="conteudo">
+      <slot />
+    </main>
+    <footer class="rodape">
+      <div class="caixa">
+        <a class="marca" href="/" aria-label="Incipit, página inicial"><PortaI id="porta-rodape" />Incipit</a>
+        <nav aria-label="Rodapé">
+          <a href="/hub">Hub</a>
+          <a href="/code">Code</a>
+          <a href="/play">Play</a>
+          <a href="/planos">Planos</a>
+          <a href="/empresas">Para empresas</a>
+          <a href="/privacidade">Privacidade</a>
+          <a href="/termos">Termos</a>
+        </nav>
+        <p class="letra">© {ano} Incipit House · {SITE.slogan}</p>
+      </div>
+    </footer>
+  </body>
+</html>

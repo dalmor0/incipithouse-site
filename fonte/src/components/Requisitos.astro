@@ -1,0 +1,15 @@
+---
+interface Props { linhas: [string, string][] }
+const { linhas } = Astro.props;
+---
+<section class="secao caixa entra" aria-labelledby="t-req">
+  <div class="dois">
+    <h2 class="titulo-secao" id="t-req">Requisitos</h2>
+    <div>
+      <dl class="req">
+        {linhas.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+      <slot />
+    </div>
+  </div>
+</section>

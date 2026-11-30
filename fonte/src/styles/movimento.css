@@ -1,0 +1,147 @@
+/* incipithouse.com.br · protótipo animado (ramo prototipo-animado-reel, 29/11/2026).
+   Pegada do reel DgRENjPRAm9 (GEEKTAVO/referencias/reels/DgRENjPRAm9/ANALISE.md) com a identidade da Incipit.
+   Regras: SITES/esteira/11-movimento.md. Rodada 3 (Gustavo: "achei travado"): só transform e opacity (nada de
+   clip-path, filter, sombra ou layout animado); will-change só enquanto a parte está na tela (o JS liga e desliga).
+   Celular (até 860 px): nada preso à rolagem, só entradas simples na rolagem natural.
+   Computador e celular sem cena presa (rodada 4); no computador ficam os apps voando pro Instalador e a paralaxe.
+   .js  = posto pelo cedo.js antes do primeiro quadro (a entrada do topo, que é keyframe e roda sozinha)
+   .mov = posto também pelo cedo.js antes do primeiro quadro (o palco nasce armado, sem salto de layout); se o
+          movimento.js não confirmar até o load, o cedo.js tira a .mov e a página volta a ser a de hoje.
+   Sem JavaScript e com movimento reduzido, a página é a de hoje. */
+
+:root {
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --gigante: #232833; /* a palavra Incipit gigante: relevo do grafite, nunca azul */
+}
+
+/* ===== a palavra Incipit gigante (enfeite, aria-hidden) ===== */
+.gigante {
+  margin: 0; font: 400 clamp(72px, 22vw, 336px)/1 var(--serif); letter-spacing: -0.02em; color: var(--gigante);
+  white-space: nowrap; text-align: center; user-select: none; pointer-events: none;
+  overflow: hidden; /* a letra nasce de uma linha */
+}
+.gigante span { display: inline-block; }
+.gigante-fim {
+  margin-top: 56px; margin-bottom: calc(-1 * var(--secao)); position: relative; z-index: -1;
+  height: 1.24em; /* a perna do p cabe inteira antes do fio do rodapé */
+}
+.abre { position: relative; }
+/* o cabeçalho (e a gaveta do menu do celular) fica sempre por cima do topo, mesmo com a animação de entrada */
+.cabeca { position: relative; z-index: 20; }
+.abre-imagem { position: relative; z-index: 1; }
+.abre-imagem.batente > picture { display: contents; } /* a <picture> do avif não muda o layout do topo */
+.abre-imagem.batente, .faixa-pintura { overflow: hidden; } /* a imagem que assenta (escala) não passa da borda nem abre rolagem de lado */
+.pouso { max-width: 900px; } /* o mesmo tamanho da janela do Instalador: o centro dela é o centro do pouso */
+
+/* os cartões que voam pro Instalador e a fileira do palco só existem com movimento, no computador */
+.voa, .palco-rota { display: none; }
+
+/* print de celular: no telefone o print vem inteiro, na proporção dele, sem recorte */
+@media (max-width: 860px) {
+  .sala .porta-moldura img.tem-celular { aspect-ratio: auto; object-fit: fill; }
+  /* no celular a janela do Instalador (tela de PC) ficava ilegível; os três apps acabaram de aparecer grandes logo acima */
+  .faixa-instalador .pouso { display: none; }
+  /* a palavra gigante repetia a marca do rodapé logo abaixo */
+  .gigante-fim { display: none; }
+}
+.linha-app p { text-wrap: pretty; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ===== 1. entrada do topo (uma vez, ao abrir; tudo legível antes de 1 s) ===== */
+  .js .abre .palavra { display: inline-block; animation: sobe 800ms var(--ease-out) both; }
+  .js .abre .palavra:nth-child(1) { animation-delay: 100ms; }
+  .js .abre .palavra:nth-child(2) { animation-delay: 150ms; }
+  .js .abre .palavra:nth-child(3) { animation-delay: 200ms; }
+  .js .abre .palavra:nth-child(4) { animation-delay: 250ms; }
+  .js .abre .palavra:nth-child(5) { animation-delay: 320ms; }
+  .js .abre-texto.rota::before { transform-origin: 50% 0; animation: desce-linha 900ms var(--ease-out) 60ms both; }
+  .js .abre-texto .parada::before { animation: aparece 500ms var(--ease-out) 60ms both; }
+  /* a porta abre de baixo pra cima: uma cortina da cor do fundo encolhe pro alto (transform, não clip-path) */
+  .js .abre-imagem.batente::after {
+    content: ''; position: absolute; inset: 0; background: var(--fundo); transform-origin: 50% 0;
+    animation: cortina 1100ms var(--ease-in-out) 160ms both;
+  }
+  .js .abre-imagem img { animation: assenta 1400ms var(--ease-out) 160ms both; }
+  .js .abre-acao { animation: sobe 700ms var(--ease-out) 560ms both; }
+  .js .cabeca { animation: aparece 600ms var(--ease-out) both; }
+
+  /* celular: a pintura e o botão já nascem inteiros (nada de vão escuro nem botão apagado); só o título entra, rápido */
+  @media (max-width: 860px) {
+    .js .abre-imagem.batente::after { content: none; animation: none; }
+    .js .abre-imagem img, .js .abre-acao { animation: none; }
+    .js .abre .palavra { animation-duration: 450ms; }
+    .js .abre .palavra:nth-child(1) { animation-delay: 0ms; }
+    .js .abre .palavra:nth-child(2) { animation-delay: 30ms; }
+    .js .abre .palavra:nth-child(3) { animation-delay: 60ms; }
+    .js .abre .palavra:nth-child(4) { animation-delay: 90ms; }
+    .js .abre .palavra:nth-child(5) { animation-delay: 120ms; }
+  }
+
+  @keyframes sobe { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes desce-linha { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes cortina { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+  @keyframes assenta { from { scale: 1.12; } to { scale: 1.04; } }
+
+  /* ===== 2. a faixa 01 02 03 entra em cascata ===== */
+  .mov .faixa-rota li { transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); }
+  .mov .faixa-rota li:nth-child(2) { transition-delay: 80ms; }
+  .mov .faixa-rota li:nth-child(3) { transition-delay: 160ms; }
+  .mov .faixa-rota:not([data-visto]) li { opacity: 0; translate: 0 32px; }
+
+  /* ===== 5. planos em cascata, pintura de empresas, Incipit gigante no fim (computador e celular) ===== */
+  .mov .lista > li { transition: opacity 800ms var(--ease-out), translate 800ms var(--ease-out); }
+  .mov .lista > li:nth-child(2) { transition-delay: 140ms; }
+  .mov .lista > li:nth-child(3) { transition-delay: 280ms; }
+  .mov .entra[data-espera] .lista > li { opacity: 0; translate: 0 36px; }
+  .mov .revela { transition: opacity 900ms var(--ease-out) 80ms, scale 1200ms var(--ease-out) 80ms; }
+  .mov .entra[data-espera] .revela { opacity: 0; scale: 1.14; }
+  .mov .gigante-fim.entra, .mov .gigante-fim.entra[data-espera] { opacity: 1; transform: none; }
+  .mov .gigante-fim span { transition: translate 1000ms var(--ease-out); }
+  .mov .gigante-fim span:nth-child(2) { transition-delay: 50ms; }
+  .mov .gigante-fim span:nth-child(3) { transition-delay: 100ms; }
+  .mov .gigante-fim span:nth-child(4) { transition-delay: 150ms; }
+  .mov .gigante-fim span:nth-child(5) { transition-delay: 200ms; }
+  .mov .gigante-fim span:nth-child(6) { transition-delay: 250ms; }
+  .mov .gigante-fim span:nth-child(7) { transition-delay: 300ms; }
+  .mov .gigante-fim[data-espera] span { translate: 0 125%; }
+
+  /* cada app entra na rolagem natural, o print primeiro e o texto logo atrás (rodada 4: sem cena presa em nenhuma
+     largura; a cena presa segurava a tela parada por 0,4 a 0,8 s enquanto a pessoa rolava, e isso parecia travado) */
+  .mov .sala.entra { transition: none; transform: none; opacity: 1; }
+  /* rodada 5: a entrada tem que dar pra ver (o Gustavo: "não tem as animações"); a moldura sobe e assenta, o texto vem atrás */
+  .mov .sala .porta-print { transition: opacity 800ms var(--ease-out), translate 900ms var(--ease-out), scale 900ms var(--ease-out); }
+  .mov .sala .sala-texto { transition: opacity 700ms var(--ease-out) 180ms, translate 800ms var(--ease-out) 180ms; }
+  .mov .sala.entra[data-espera] .porta-print { opacity: 0; translate: 0 56px; scale: 0.94; }
+  .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 32px; }
+  /* celular (rodada 6, "a animação quase não dá pra ver" no iPhone): mais distância e mais tempo, começando
+     assim que a moldura aponta na tela; nada fica escondido esperando imagem (o fundo borrado segura o lugar) */
+  @media (max-width: 860px) {
+    .mov .sala .porta-print { transition: opacity 1000ms var(--ease-out), translate 1200ms var(--ease-out), scale 1200ms var(--ease-out); }
+    .mov .sala .sala-texto { transition: opacity 900ms var(--ease-out) 220ms, translate 1100ms var(--ease-out) 220ms; }
+    .mov .sala.entra[data-espera] .porta-print { opacity: 0; translate: 0 90px; scale: 0.9; }
+    .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 48px; }
+    .mov .entra[data-espera] .lista > li { translate: 0 56px; }
+    .mov .lista > li { transition-duration: 1000ms; }
+    .mov .revela { transition: opacity 1100ms var(--ease-out) 60ms, scale 1500ms var(--ease-out) 60ms; }
+  }
+
+  /* ===== computador: palco preso, voo pro Instalador, paralaxe ===== */
+  @media (min-width: 861px) {
+    /* rolagem do topo e do fim (o movimento.js escreve as variáveis; parado, valem 0) */
+    .mov .abre-imagem img { translate: 0 var(--py, 0px); }
+    .mov .cena-final > img { scale: 1.1; translate: 0 var(--pf, 0px); }
+
+    /* ===== 4. os apps voam pra dentro do Instalador ===== */
+    .mov main { overflow-x: clip; } /* o que voa de fora não abre rolagem de lado (clip não quebra o sticky do palco) */
+    .mov .pouso { position: relative; }
+    .mov .pouso[data-anima] .porta-print { will-change: transform; }
+    .mov .voa {
+      display: block; position: absolute; left: 50%; top: 50%; z-index: 2; width: clamp(96px, 13vw, 180px); height: auto;
+      aspect-ratio: 1; object-fit: cover; object-position: 0 0;
+      border: 1px solid var(--fio-forte); background: var(--sup); pointer-events: none;
+      transform: translate(-50%, -50%); opacity: 0;
+    }
+    .mov .pouso[data-anima] .voa { will-change: transform, opacity; }
+  }
+}

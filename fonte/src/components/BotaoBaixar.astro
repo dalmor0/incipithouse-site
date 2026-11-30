@@ -1,0 +1,8 @@
+---
+import { linkBaixar, META_DOWNLOAD, OUTROS_SISTEMAS } from '../config';
+interface Props { meta?: boolean; cheio?: boolean; texto?: string }
+const { meta = true, cheio = false, texto = 'Baixar o Instalador' } = Astro.props;
+---
+<a class:list={['bt', 'bt-forte', { 'bt-cheio': cheio }]} href={linkBaixar()}>{texto}</a>
+{meta && <p class="meta">{META_DOWNLOAD}</p>}
+{meta && <p class="meta outros-sistemas">{OUTROS_SISTEMAS}</p>}

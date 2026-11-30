@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { VENDA, EMPRESA } from '../config';
+if (VENDA.ligada && !VENDA.api.startsWith('http://127.0.0.1') && (!EMPRESA.razao || !EMPRESA.cnpj || !EMPRESA.cidade)) {
+  throw new Error('Venda ligada sem razão social, CNPJ e cidade em src/config.ts (EMPRESA). Preencha antes de publicar.');
+}
+const razao = EMPRESA.razao || '[RAZÃO SOCIAL A PREENCHER]';
+const cnpj = EMPRESA.cnpj || '[CNPJ A PREENCHER]';
+const cidade = EMPRESA.cidade || '[CIDADE A PREENCHER]';
+---
+<Base title="Termos · Incipit House" description="Termos de uso do site e dos apps da Incipit House.">
+  <section class="abre caixa">
+    <div class="prosa">
+      <h1 class="titulo-topo titulo-app">Termos</h1>
+      <p>Atualizado em 17 de novembro de 2026.</p>
+
+      <h2>Os apps</h2>
+      <ul>
+        <li>O plano grátis é de verdade: você usa o app inteiro, sem prazo.</li>
+        <li>O Vitalício é pago uma vez e vale pra versão 1 com todas as atualizações dela. A versão 2 sai com desconto pra quem já tem.</li>
+        <li>O Enterprise segue o contrato assinado com cada empresa.</li>
+        <li>O Incipit Code usa a sua conta do Claude, contratada à parte com a Anthropic. O uso dela segue as regras da Anthropic.</li>
+        <li>O Incipit Play é código aberto sob a licença AGPL-3.0, baseado no <span class="junto">chiaki-ng</span>. Você pode ler, mudar e redistribuir o código nos termos dessa licença.</li>
+      </ul>
+
+      {VENDA.ligada && (
+        <>
+          <h2>Compra da licença vitalícia</h2>
+          <ul>
+            <li>Quem vende é {razao}, CNPJ {cnpj}. O pagamento é processado pelo Mercado Pago, por Pix ou cartão de crédito em até 12x (os juros do parcelamento, quando houver, aparecem no próprio Mercado Pago antes de você confirmar).</li>
+            <li>O preço que vale é o mostrado na hora de abrir o pagamento. O preço de fundador vale pras primeiras licenças anunciadas; quando acaba, o preço cheio passa a valer pra compras novas.</li>
+            <li>A licença é pessoal, paga uma vez, sem assinatura. Vale pra versão 1 do app com todas as atualizações dela, em até 3 computadores seus ao mesmo tempo. Dá pra soltar um computador no próprio app e ativar em outro.</li>
+            <li>Depois de ativada, a licença funciona sem internet. O app confere de vez em quando, com internet, se ela segue valendo.</li>
+          </ul>
+          <h2>Desistência e reembolso</h2>
+          <ul>
+            <li>Você tem 7 dias corridos, contados da compra, pra desistir sem precisar explicar o motivo (direito de arrependimento, artigo 49 do Código de Defesa do Consumidor). O valor volta inteiro, pelo mesmo meio de pagamento.</li>
+            <li>Pra desistir, escreva pra <a href="mailto:contato@incipithouse.com.br">contato@incipithouse.com.br</a> com o e-mail da compra e o número que está no recibo do Mercado Pago.</li>
+            <li>Com o reembolso, ou com a compra contestada no cartão, a licença é desligada: o app volta pro Grátis sem apagar nada seu.</li>
+          </ul>
+          <h2>Foro</h2>
+          <p>Fica eleito o foro da comarca do seu domicílio, como manda o Código de Defesa do Consumidor. Pra empresa que compra, o foro de {cidade}.</p>
+        </>
+      )}
+
+      <h2>O download</h2>
+      <p>Baixe o Instalador só por este site. Depois de instalado, ele confere cada app contra a lista de versões assinada pela Incipit e não instala nada que não bata.</p>
+
+      <h2>Marcas</h2>
+      <p>Incipit e a porta-I são marcas da Incipit House. PlayStation, Xbox, Nintendo Switch, Claude e Windows são marcas dos seus donos e aparecem aqui só pra dizer com o que os apps funcionam.</p>
+
+      <h2>Contato</h2>
+      <p>Dúvida sobre estes termos: <a href="mailto:contato@incipithouse.com.br">contato@incipithouse.com.br</a>.</p>
+    </div>
+  </section>
+</Base>

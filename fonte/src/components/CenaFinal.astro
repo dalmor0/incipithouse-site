@@ -1,0 +1,14 @@
+---
+import BotaoBaixar from './BotaoBaixar.astro';
+import { srcset } from '../apps';
+interface Props { pintura?: string; titulo?: string }
+const { pintura = '01-capa' } = Astro.props;
+---
+<section class="cena-final" aria-labelledby="t-final">
+  <img src={`/img/${pintura}-1600.webp`} srcset={srcset(pintura, 800, 1600)} sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async" />
+  <div class="caixa">
+    <h2 class="titulo-secao" id="t-final"><slot name="titulo">A porta está <em>aberta.</em></slot></h2>
+    <p class="texto-secao"><slot>Baixe o Instalador e instale o Code e o Play. O Hub chega em breve.</slot></p>
+    <BotaoBaixar />
+  </div>
+</section>
