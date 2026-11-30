@@ -17,17 +17,21 @@
 }
 
 :root {
-  --fundo: #111318;
-  --sup: #1a1d24;
-  --texto: #e7eaf0;
-  --texto-2: #a0a7b4;
-  --fio: #2c313b;
-  --fio-forte: #626b7a;
-  --destaque: #7db0ff;
-  --sobre-destaque: #111318;
-  --porta-1: #cce0ff;
-  --porta-2: #7db0ff;
-  --porta-3: #3f6fd6;
+  /* repaginada 30/11: versão Cinza-azulado (contraste medido: texto 14,3:1, apoio 6,2:1, botão 6,6:1) */
+  --fundo: #dce2eb;
+  --fundo-2: #d3dae5;
+  --sup: #eef2f7;
+  --texto: #111318;
+  --texto-2: #49505c;
+  --fio: rgb(17 19 24 / 0.14);
+  --fio-forte: rgb(17 19 24 / 0.36);
+  --destaque: #2b57b8;
+  --sobre-destaque: #ffffff;
+  --espera: #8a5a12;
+  --gigante: #d1d8e3;
+  --porta-1: #4a7fe0;
+  --porta-2: #2f5fc8;
+  --porta-3: #1d3d8a;
 
   --serif: 'Young Serif', Georgia, 'Times New Roman', serif;
   --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -45,7 +49,7 @@
   /* batente de porta: degraus dos dois lados, como o portal art déco das pinturas */
   --portal: polygon(0 18%, 6% 18%, 6% 10%, 12% 10%, 12% 4%, 18% 4%, 18% 0, 82% 0, 82% 4%, 88% 4%, 88% 10%, 94% 10%, 94% 18%, 100% 18%, 100% 100%, 0 100%);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @media (max-width: 1100px) {
@@ -500,3 +504,25 @@ body:has(.compra) > main { flex: 1 0 auto; }
 
 /* ===== 28/11: Mac e celular em breve, embaixo da linha do Windows ===== */
 .meta.outros-sistemas { margin-top: 6px; }
+
+
+/* ===== repaginada 30/11 (Cinza-azulado): títulos em Archivo, botão cheio azul, menu do celular sem alvo colado ===== */
+h1, h2, h3 { font-family: var(--sans); font-weight: 500; letter-spacing: -0.03em; }
+.marca { font-family: var(--serif); }
+.bt { border-radius: 10px; border-color: var(--fio-forte); }
+.bt-forte { border-radius: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .bt-forte:hover { background: var(--porta-3); border-color: var(--porta-3); color: #fff; }
+}
+.parada::before { background: var(--fundo); }
+.cena-final::before { background: linear-gradient(90deg, rgb(220 226 235 / 0.96) 0%, rgb(220 226 235 / 0.86) 42%, rgb(220 226 235 / 0.1) 75%); }
+@media (min-width: 861px) {
+  .cena-final::before { background: linear-gradient(90deg, rgb(220 226 235 / 0.97) 0%, rgb(220 226 235 / 0.9) 38%, rgb(220 226 235 / 0.35) 62%, rgb(220 226 235 / 0) 80%); }
+}
+.porta-moldura { background: #c9d1dd; border-bottom-color: var(--fio-forte); }
+.cabeca { position: relative; z-index: 20; }
+@media (max-width: 860px) {
+  .menu-gaveta { background: var(--sup); border-color: var(--fio-forte); border-radius: 14px; padding: 8px; box-shadow: 0 12px 32px rgb(17 19 24 / 0.18); }
+  .menu-gaveta a:not(.bt) { min-height: 48px; border-bottom: 1px solid var(--fio); }
+  .menu-gaveta .bt { margin-top: 16px; min-height: 48px; }
+}

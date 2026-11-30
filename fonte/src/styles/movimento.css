@@ -1,147 +1,196 @@
-/* incipithouse.com.br · protótipo animado (ramo prototipo-animado-reel, 29/11/2026).
-   Pegada do reel DgRENjPRAm9 (GEEKTAVO/referencias/reels/DgRENjPRAm9/ANALISE.md) com a identidade da Incipit.
-   Regras: SITES/esteira/11-movimento.md. Rodada 3 (Gustavo: "achei travado"): só transform e opacity (nada de
-   clip-path, filter, sombra ou layout animado); will-change só enquanto a parte está na tela (o JS liga e desliga).
-   Celular (até 860 px): nada preso à rolagem, só entradas simples na rolagem natural.
-   Computador e celular sem cena presa (rodada 4); no computador ficam os apps voando pro Instalador e a paralaxe.
-   .js  = posto pelo cedo.js antes do primeiro quadro (a entrada do topo, que é keyframe e roda sozinha)
-   .mov = posto também pelo cedo.js antes do primeiro quadro (o palco nasce armado, sem salto de layout); se o
-          movimento.js não confirmar até o load, o cedo.js tira a .mov e a página volta a ser a de hoje.
-   Sem JavaScript e com movimento reduzido, a página é a de hoje. */
+/* incipithouse.com.br · home da repaginada de 30/11 (versão Cinza-azulado, entrada no prédio e Incipit de fundo da
+   Grafite quente). Desenho: D:\ferramentas\incipithouse-redesign-saida\direcoes\redesign-site.pen, telas V4 e V1.
+   Movimento (SITES/esteira/11-movimento.md):
+   - só transform e opacity;
+   - a cena presa é position: sticky (quem segura é o navegador) e o JS só escreve transform e opacity num rAF;
+   - o Incipit de fundo é animação CSS e para fora da tela;
+   - sem JS ou com movimento reduzido, a página é estática e inteira, e o rodízio dos apps não roda sozinho.
+   .js  = posto pelo cedo.js antes do primeiro quadro (abas funcionando)
+   .mov = posto pelo cedo.js quando o movimento é permitido; o cedo.js tira se o movimento.js não confirmar até o load. */
 
-:root {
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --gigante: #232833; /* a palavra Incipit gigante: relevo do grafite, nunca azul */
-}
-
-/* ===== a palavra Incipit gigante (enfeite, aria-hidden) ===== */
+/* ===== a palavra Incipit gigante, tom sobre tom (enfeite, aria-hidden) ===== */
 .gigante {
-  margin: 0; font: 400 clamp(72px, 22vw, 336px)/1 var(--serif); letter-spacing: -0.02em; color: var(--gigante);
-  white-space: nowrap; text-align: center; user-select: none; pointer-events: none;
-  overflow: hidden; /* a letra nasce de uma linha */
+  position: absolute; left: 0; bottom: -0.2em; z-index: 0; margin: 0; display: flex; width: max-content;
+  font: 400 clamp(150px, 30vw, 440px)/1 var(--serif); letter-spacing: -0.03em; color: var(--gigante);
+  white-space: nowrap; pointer-events: none; user-select: none;
 }
-.gigante span { display: inline-block; }
-.gigante-fim {
-  margin-top: 56px; margin-bottom: calc(-1 * var(--secao)); position: relative; z-index: -1;
-  height: 1.24em; /* a perna do p cabe inteira antes do fio do rodapé */
+.gigante span { padding-right: 0.35em; }
+.gigante span::before { content: 'Incipit'; } /* a palavra vem do CSS: é enfeite, não texto da página */
+
+/* ===== 1. topo ===== */
+.h-topo { position: relative; overflow: clip; padding: 24px 0 88px; }
+.h-topo-grade { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 56px; align-items: center; }
+.h-titulo { font-size: clamp(48px, 6.6vw, 96px); line-height: 0.96; letter-spacing: -0.045em; }
+.h-titulo em { font-style: normal; color: var(--destaque); }
+.h-apoio { margin-top: 24px; font-size: 20px; line-height: 1.5; color: var(--texto-2); max-width: 34ch; text-wrap: pretty; }
+.h-acao { margin-top: 32px; }
+.h-acao .meta { margin-top: 12px; font-size: 15px; }
+.h-acao .meta.outros-sistemas { margin-top: 4px; }
+.h-predio { border-radius: 22px; overflow: hidden; aspect-ratio: 684 / 520; background: #1f2a44; }
+.h-predio img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; scale: 1.08; }
+.h-secao { font-size: clamp(38px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
+
+/* ===== 2. entrando no prédio: o painel Seus apps ===== */
+.h-entrada { position: relative; background: var(--fundo-2); padding: 64px 0; }
+.h-palco { display: grid; place-items: center; padding: 0 var(--gutter); }
+.h-porta { display: none; }
+.painel {
+  position: relative; z-index: 2; width: min(1040px, 100%); display: grid; grid-template-columns: 220px minmax(0, 1fr);
+  background: #f7f8fa; color: #111318; border: 1px solid var(--fio); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 30px 60px rgb(17 19 24 / 0.22);
 }
-.abre { position: relative; }
-/* o cabeçalho (e a gaveta do menu do celular) fica sempre por cima do topo, mesmo com a animação de entrada */
-.cabeca { position: relative; z-index: 20; }
-.abre-imagem { position: relative; z-index: 1; }
-.abre-imagem.batente > picture { display: contents; } /* a <picture> do avif não muda o layout do topo */
-.abre-imagem.batente, .faixa-pintura { overflow: hidden; } /* a imagem que assenta (escala) não passa da borda nem abre rolagem de lado */
-.pouso { max-width: 900px; } /* o mesmo tamanho da janela do Instalador: o centro dela é o centro do pouso */
+.painel-lado { display: flex; flex-direction: column; gap: 6px; padding: 24px 16px; background: #eef1f5; border-right: 1px solid var(--fio); }
+.painel-marca { display: inline-flex; align-items: center; gap: 8px; font: 400 24px/1 var(--serif); margin: 0 8px 20px; }
+.painel-marca svg { width: 10px; height: 24px; }
+.painel-item { padding: 10px 12px; border-radius: 8px; font-size: 15px; font-weight: 500; color: #49505c; }
+.painel-item.ativo { background: #dfe5ee; color: #111318; }
+.painel-corpo { padding: 28px 32px 32px; }
+.painel-titulo { font: 400 32px/1.1 var(--serif); }
+.painel-lista { margin-top: 20px; display: grid; gap: 12px; }
+.painel-linha { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px; background: #fff; border: 1px solid var(--fio); border-radius: 12px; }
+.painel-linha-ativa { border-color: var(--destaque); }
+.painel-icone { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #e3e6ec; color: var(--destaque); }
+.painel-texto { display: grid; gap: 2px; font-size: 15px; color: #49505c; }
+.painel-texto strong { font-size: 17px; font-weight: 600; color: #111318; }
+.painel-bt { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid rgb(17 19 24 / 0.24); font-size: 15px; font-weight: 600; color: #49505c; }
+.painel-bt.on { background: var(--destaque); border-color: var(--destaque); color: #fff; }
 
-/* os cartões que voam pro Instalador e a fileira do palco só existem com movimento, no computador */
-.voa, .palco-rota { display: none; }
+/* ===== 3. Nossos apps, em rodízio ===== */
+.h-apps { position: relative; overflow: clip; padding: 112px 0 140px; }
+.h-apps .caixa { position: relative; z-index: 1; }
+.h-apps-cabeca { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.abas-caixa { display: grid; gap: 10px; }
+.abas { display: flex; gap: 8px; }
+.aba {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--fio-forte); background: transparent;
+  font: 500 16px/1 var(--sans); color: var(--texto-2); cursor: pointer;
+}
+.aba[aria-selected='true'] { border-color: var(--destaque); background: rgb(43 87 184 / 0.12); color: var(--destaque); }
+@media (hover: hover) and (pointer: fine) { .aba:hover { color: var(--destaque); } }
+.tempo { height: 3px; border-radius: 2px; background: var(--fio); overflow: hidden; }
+.tempo span { display: block; height: 100%; background: var(--destaque); transform-origin: 0 50%; transform: scaleX(0); }
+html:not(.js) .abas-caixa { display: none; }
 
-/* print de celular: no telefone o print vem inteiro, na proporção dele, sem recorte */
+.palco-apps { margin-top: 48px; }
+.app { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; align-items: center; align-content: center; }
+.app + .app { margin-top: 96px; }
+.app-estado { font: 500 13px/1.2 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--destaque); }
+.app-estado.espera { color: var(--espera); }
+.app-nome { margin-top: 14px; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.02; letter-spacing: -0.035em; }
+.app-linha { margin-top: 16px; font-size: 18px; line-height: 1.55; color: var(--texto-2); text-wrap: pretty; }
+.app-extra { margin-top: 10px; font-size: 15px; color: var(--texto-2); }
+.app-link { margin-top: 24px; }
+.app-tela { border-radius: 14px; overflow: hidden; background: #1a1d24; border: 1px solid var(--fio-forte); box-shadow: 0 24px 48px rgb(17 19 24 / 0.18); }
+.app-tela img { width: 100%; height: 470px; object-fit: cover; object-position: 0 0; }
+.app-tela-play img { object-position: 0 30%; }
+
+/* com JS: os três apps no mesmo lugar, um de cada vez */
+.js .palco-apps { display: grid; perspective: 1600px; }
+.js .app { grid-area: 1 / 1; }
+.js .app + .app { margin-top: 0; }
+.js .app:not([data-ativo]) { visibility: hidden; opacity: 0; pointer-events: none; }
+
+/* ===== 4. Instalador ===== */
+.h-instalador { background: var(--fundo-2); padding: 96px 0; }
+.h-instalador-grade { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 64px; align-items: center; }
+.h-instalador-pintura { border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; background: #1f2a44; }
+.h-instalador-pintura img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== 5. planos ===== */
+.h-planos { padding: 112px 0 24px; }
+.h-planos-cabeca .h-secao { max-width: 17ch; }
+.h-planos-cabeca .h-apoio { margin-top: 12px; }
+.cartoes { margin-top: 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.cartao { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 60px 28px 28px; background: var(--sup); border: 1px solid var(--fio); border-radius: 16px; }
+.cartao-destaque { background: #fff; border: 2px solid var(--destaque); }
+.selo { position: absolute; top: -32px; left: 20px; right: 20px; padding: 10px 14px; border-radius: 10px; background: #e3ecff; border: 1px solid var(--destaque); color: #1d3d8a; }
+.selo-rotulo { font: 500 12px/1.2 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.selo-texto { margin-top: 4px; font-size: 14px; line-height: 1.4; }
+.cartao-nome { font-size: 26px; letter-spacing: -0.02em; }
+.cartao-preco { font: 500 40px/1 var(--sans); letter-spacing: -0.04em; }
+.cartao-destaque .cartao-preco { color: var(--destaque); }
+.cartao-sob { display: block; margin-top: 8px; font: 500 13px/1.2 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: 0; color: var(--texto-2); }
+.cartao-quem { margin-top: 8px; font-weight: 600; }
+.cartao-texto { font-size: 16px; line-height: 1.55; color: var(--texto-2); text-wrap: pretty; }
+.cartao-extra { font-size: 14px; color: var(--texto-2); }
+.cartao-bt { margin-top: auto; width: 100%; }
+.h-planos .nota { margin-top: 48px; }
+
+/* ===== celular ===== */
 @media (max-width: 860px) {
-  .sala .porta-moldura img.tem-celular { aspect-ratio: auto; object-fit: fill; }
-  /* no celular a janela do Instalador (tela de PC) ficava ilegível; os três apps acabaram de aparecer grandes logo acima */
-  .faixa-instalador .pouso { display: none; }
-  /* a palavra gigante repetia a marca do rodapé logo abaixo */
-  .gigante-fim { display: none; }
-}
-.linha-app p { text-wrap: pretty; }
+  .h-topo { padding: 8px 0 72px; }
+  .h-topo-grade { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .h-titulo { font-size: clamp(44px, 13.4vw, 56px); }
+  .h-apoio { font-size: 17px; }
+  .h-acao .bt-forte { width: 100%; }
+  .h-acao .meta { text-align: center; }
+  .h-predio { aspect-ratio: 358 / 260; border-radius: 18px; }
+  .gigante { font-size: clamp(130px, 40vw, 200px); }
 
+  .h-entrada { padding: 40px 0; }
+  .painel { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+  .painel-lado { display: none; }
+  .painel-corpo { padding: 20px 16px; }
+  .painel-titulo { font-size: 28px; }
+  .painel-linha { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
+  .painel-icone { width: 40px; height: 40px; }
+  .painel-texto { font-size: 14px; }
+  .painel-texto strong { font-size: 16px; }
+  .painel-bt { min-height: 36px; padding: 0 12px; font-size: 14px; }
+
+  .h-apps { padding: 72px 0 96px; }
+  .palco-apps { margin-top: 28px; }
+  .app { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .app-tela { order: -1; background: #111318; }
+  .app-tela img { height: 440px; object-fit: contain; object-position: 50% 50%; }
+  .app-nome { margin-top: 10px; }
+  .app-linha { font-size: 16px; }
+
+  .h-instalador { padding: 64px 0; }
+  .h-instalador-grade { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+  .h-planos { padding: 72px 0 16px; }
+  .cartoes { grid-template-columns: minmax(0, 1fr); margin-top: 32px; gap: 16px; }
+  .cartao { padding: 24px 18px; }
+  .selo { position: static; margin-bottom: 4px; }
+  .cartao-bt { margin-top: 8px; }
+}
+
+/* ===== movimento (só com .mov: JS ligado e sem movimento reduzido) ===== */
 @media (prefers-reduced-motion: no-preference) {
-  /* ===== 1. entrada do topo (uma vez, ao abrir; tudo legível antes de 1 s) ===== */
-  .js .abre .palavra { display: inline-block; animation: sobe 800ms var(--ease-out) both; }
-  .js .abre .palavra:nth-child(1) { animation-delay: 100ms; }
-  .js .abre .palavra:nth-child(2) { animation-delay: 150ms; }
-  .js .abre .palavra:nth-child(3) { animation-delay: 200ms; }
-  .js .abre .palavra:nth-child(4) { animation-delay: 250ms; }
-  .js .abre .palavra:nth-child(5) { animation-delay: 320ms; }
-  .js .abre-texto.rota::before { transform-origin: 50% 0; animation: desce-linha 900ms var(--ease-out) 60ms both; }
-  .js .abre-texto .parada::before { animation: aparece 500ms var(--ease-out) 60ms both; }
-  /* a porta abre de baixo pra cima: uma cortina da cor do fundo encolhe pro alto (transform, não clip-path) */
-  .js .abre-imagem.batente::after {
-    content: ''; position: absolute; inset: 0; background: var(--fundo); transform-origin: 50% 0;
-    animation: cortina 1100ms var(--ease-in-out) 160ms both;
+  .mov .gigante { animation: corre 80s linear infinite; }
+  .mov .gigante-apps { animation-duration: 100s; animation-direction: reverse; }
+  .mov .gigante[data-fora] { animation-play-state: paused; }
+  @keyframes corre { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }
+
+  /* a entrada no prédio: a cena fica presa enquanto o dedo desce (sticky) e o JS move a câmera */
+  .mov .h-entrada { height: 260vh; height: 260svh; padding: 0; }
+  .mov .h-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 0 var(--gutter); }
+  .mov .h-porta { display: block; position: absolute; inset: 0; z-index: 1; }
+  .mov .h-porta img { width: 100%; height: 100%; object-fit: cover; object-position: 67% 77%; transform-origin: 67% 77%; }
+  .mov .h-luz {
+    position: absolute; inset: 0; opacity: 0;
+    background: radial-gradient(circle at 67% 77%, #f4f8ff 0%, #cce0ff 32%, rgb(204 224 255 / 0) 72%);
   }
-  .js .abre-imagem img { animation: assenta 1400ms var(--ease-out) 160ms both; }
-  .js .abre-acao { animation: sobe 700ms var(--ease-out) 560ms both; }
-  .js .cabeca { animation: aparece 600ms var(--ease-out) both; }
+  .mov .painel { opacity: 0; }
+  .mov [data-entrada][data-anima] .h-porta img, .mov [data-entrada][data-anima] .painel, .mov [data-entrada][data-anima] .h-luz { will-change: transform, opacity; }
 
-  /* celular: a pintura e o botão já nascem inteiros (nada de vão escuro nem botão apagado); só o título entra, rápido */
-  @media (max-width: 860px) {
-    .js .abre-imagem.batente::after { content: none; animation: none; }
-    .js .abre-imagem img, .js .abre-acao { animation: none; }
-    .js .abre .palavra { animation-duration: 450ms; }
-    .js .abre .palavra:nth-child(1) { animation-delay: 0ms; }
-    .js .abre .palavra:nth-child(2) { animation-delay: 30ms; }
-    .js .abre .palavra:nth-child(3) { animation-delay: 60ms; }
-    .js .abre .palavra:nth-child(4) { animation-delay: 90ms; }
-    .js .abre .palavra:nth-child(5) { animation-delay: 120ms; }
-  }
+  /* topo: a pintura desce um pouco mais devagar que a página */
+  .mov .h-topo[data-anima] .h-predio img { will-change: transform; }
 
-  @keyframes sobe { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
-  @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes desce-linha { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  @keyframes cortina { from { transform: scaleY(1); } to { transform: scaleY(0); } }
-  @keyframes assenta { from { scale: 1.12; } to { scale: 1.04; } }
-
-  /* ===== 2. a faixa 01 02 03 entra em cascata ===== */
-  .mov .faixa-rota li { transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); }
-  .mov .faixa-rota li:nth-child(2) { transition-delay: 80ms; }
-  .mov .faixa-rota li:nth-child(3) { transition-delay: 160ms; }
-  .mov .faixa-rota:not([data-visto]) li { opacity: 0; translate: 0 32px; }
-
-  /* ===== 5. planos em cascata, pintura de empresas, Incipit gigante no fim (computador e celular) ===== */
-  .mov .lista > li { transition: opacity 800ms var(--ease-out), translate 800ms var(--ease-out); }
-  .mov .lista > li:nth-child(2) { transition-delay: 140ms; }
-  .mov .lista > li:nth-child(3) { transition-delay: 280ms; }
-  .mov .entra[data-espera] .lista > li { opacity: 0; translate: 0 36px; }
-  .mov .revela { transition: opacity 900ms var(--ease-out) 80ms, scale 1200ms var(--ease-out) 80ms; }
-  .mov .entra[data-espera] .revela { opacity: 0; scale: 1.14; }
-  .mov .gigante-fim.entra, .mov .gigante-fim.entra[data-espera] { opacity: 1; transform: none; }
-  .mov .gigante-fim span { transition: translate 1000ms var(--ease-out); }
-  .mov .gigante-fim span:nth-child(2) { transition-delay: 50ms; }
-  .mov .gigante-fim span:nth-child(3) { transition-delay: 100ms; }
-  .mov .gigante-fim span:nth-child(4) { transition-delay: 150ms; }
-  .mov .gigante-fim span:nth-child(5) { transition-delay: 200ms; }
-  .mov .gigante-fim span:nth-child(6) { transition-delay: 250ms; }
-  .mov .gigante-fim span:nth-child(7) { transition-delay: 300ms; }
-  .mov .gigante-fim[data-espera] span { translate: 0 125%; }
-
-  /* cada app entra na rolagem natural, o print primeiro e o texto logo atrás (rodada 4: sem cena presa em nenhuma
-     largura; a cena presa segurava a tela parada por 0,4 a 0,8 s enquanto a pessoa rolava, e isso parecia travado) */
-  .mov .sala.entra { transition: none; transform: none; opacity: 1; }
-  /* rodada 5: a entrada tem que dar pra ver (o Gustavo: "não tem as animações"); a moldura sobe e assenta, o texto vem atrás */
-  .mov .sala .porta-print { transition: opacity 800ms var(--ease-out), translate 900ms var(--ease-out), scale 900ms var(--ease-out); }
-  .mov .sala .sala-texto { transition: opacity 700ms var(--ease-out) 180ms, translate 800ms var(--ease-out) 180ms; }
-  .mov .sala.entra[data-espera] .porta-print { opacity: 0; translate: 0 56px; scale: 0.94; }
-  .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 32px; }
-  /* celular (rodada 6, "a animação quase não dá pra ver" no iPhone): mais distância e mais tempo, começando
-     assim que a moldura aponta na tela; nada fica escondido esperando imagem (o fundo borrado segura o lugar) */
-  @media (max-width: 860px) {
-    .mov .sala .porta-print { transition: opacity 1000ms var(--ease-out), translate 1200ms var(--ease-out), scale 1200ms var(--ease-out); }
-    .mov .sala .sala-texto { transition: opacity 900ms var(--ease-out) 220ms, translate 1100ms var(--ease-out) 220ms; }
-    .mov .sala.entra[data-espera] .porta-print { opacity: 0; translate: 0 90px; scale: 0.9; }
-    .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 48px; }
-    .mov .entra[data-espera] .lista > li { translate: 0 56px; }
-    .mov .lista > li { transition-duration: 1000ms; }
-    .mov .revela { transition: opacity 1100ms var(--ease-out) 60ms, scale 1500ms var(--ease-out) 60ms; }
-  }
-
-  /* ===== computador: palco preso, voo pro Instalador, paralaxe ===== */
-  @media (min-width: 861px) {
-    /* rolagem do topo e do fim (o movimento.js escreve as variáveis; parado, valem 0) */
-    .mov .abre-imagem img { translate: 0 var(--py, 0px); }
-    .mov .cena-final > img { scale: 1.1; translate: 0 var(--pf, 0px); }
-
-    /* ===== 4. os apps voam pra dentro do Instalador ===== */
-    .mov main { overflow-x: clip; } /* o que voa de fora não abre rolagem de lado (clip não quebra o sticky do palco) */
-    .mov .pouso { position: relative; }
-    .mov .pouso[data-anima] .porta-print { will-change: transform; }
-    .mov .voa {
-      display: block; position: absolute; left: 50%; top: 50%; z-index: 2; width: clamp(96px, 13vw, 180px); height: auto;
-      aspect-ratio: 1; object-fit: cover; object-position: 0 0;
-      border: 1px solid var(--fio-forte); background: var(--sup); pointer-events: none;
-      transform: translate(-50%, -50%); opacity: 0;
-    }
-    .mov .pouso[data-anima] .voa { will-change: transform, opacity; }
-  }
+  /* rodízio dos apps: o print vira de leve como uma carta, o texto sobe */
+  .mov .app { transition: opacity 500ms var(--ease-out), visibility 0s linear 0s; }
+  .mov .app:not([data-ativo]) { transition: opacity 400ms var(--ease-out), visibility 0s linear 700ms; }
+  .mov .app-tela { transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: 50% 50%; }
+  .mov .app:not([data-ativo]) .app-tela { transform: rotateY(16deg) translateX(6%) scale(0.96); }
+  .mov .app[data-saiu] .app-tela { transform: rotateY(-16deg) translateX(-6%) scale(0.96); }
+  .mov .app-texto { transition: transform 600ms var(--ease-out); }
+  .mov .app:not([data-ativo]) .app-texto { transform: translateY(14px); }
+  .mov .palco-apps[data-sem] .app, .mov .palco-apps[data-sem] .app-tela, .mov .palco-apps[data-sem] .app-texto { transition: none; }
+  .mov [data-rodizio][data-rodando] .tempo span { animation: enche 12s linear forwards; }
+  .mov [data-rodizio][data-pausa] .tempo span { animation-play-state: paused; }
+  @keyframes enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
+[data-rodizio][data-parado] .tempo { visibility: hidden; }
+/* sem .mov (movimento reduzido, ou o movimento.js não confirmou), o que o JS escreveu na linha não vale mais */
+html:not(.mov) .painel, html:not(.mov) [data-paralaxe] { opacity: 1 !important; transform: none !important; }

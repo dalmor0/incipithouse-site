@@ -1,17 +1,115 @@
 {
-  "_leia": "Estados pra SITES/ferramentas/conferir.py. Site de tema único escuro: rodar com --temas escuro. Alvo: o build servido pelo astro preview (pnpm build && pnpm preview).",
+  "_leia": "Estados pra SITES/ferramentas/conferir.py. Desde a repaginada de 30/11 o site é de tema único claro (Cinza-azulado): rodar com --temas claro. Alvo: o build servido em 127.0.0.1:4393. O estado inicio tira a classe .mov (a home parada, como fica com movimento reduzido): a cena presa da entrada não cabe num print de página inteira; o movimento se confere pelos quadros e pelo vídeo.",
   "estados": [
-    { "nome": "inicio" },
-    { "nome": "inicio-semjs", "semjs": true },
-    { "nome": "menu-celular", "tela": true, "passos": [{ "js": "var m=document.querySelector('.menu-cel'); if(m && getComputedStyle(m).display!=='none') m.open=true" }] },
-    { "nome": "hub", "passos": [{ "ir": "/hub" }] },
-    { "nome": "code", "passos": [{ "ir": "/code" }] },
-    { "nome": "play", "passos": [{ "ir": "/play" }] },
-    { "nome": "planos", "passos": [{ "ir": "/planos" }] },
-    { "nome": "empresas", "passos": [{ "ir": "/empresas" }] },
-    { "nome": "baixar", "passos": [{ "ir": "/baixar" }] },
-    { "nome": "privacidade", "passos": [{ "ir": "/privacidade" }] },
-    { "nome": "termos", "passos": [{ "ir": "/termos" }] },
-    { "nome": "404", "passos": [{ "ir": "/nao-existe" }] }
+    {
+      "nome": "inicio",
+      "passos": [
+        {
+          "js": "document.documentElement.classList.remove('mov')"
+        },
+        {
+          "esperar": 600
+        }
+      ]
+    },
+    {
+      "nome": "inicio-code",
+      "passos": [
+        {
+          "js": "document.documentElement.classList.remove('mov')"
+        },
+        {
+          "clicar": "#aba-code"
+        },
+        {
+          "esperar": 600
+        }
+      ]
+    },
+    {
+      "nome": "inicio-semjs",
+      "semjs": true
+    },
+    {
+      "nome": "menu-celular",
+      "tela": true,
+      "passos": [
+        {
+          "js": "var m=document.querySelector('.menu-cel'); if(m && getComputedStyle(m).display!=='none') m.open=true"
+        }
+      ]
+    },
+    {
+      "nome": "hub",
+      "passos": [
+        {
+          "ir": "/hub"
+        }
+      ]
+    },
+    {
+      "nome": "code",
+      "passos": [
+        {
+          "ir": "/code"
+        }
+      ]
+    },
+    {
+      "nome": "play",
+      "passos": [
+        {
+          "ir": "/play"
+        }
+      ]
+    },
+    {
+      "nome": "planos",
+      "passos": [
+        {
+          "ir": "/planos"
+        }
+      ]
+    },
+    {
+      "nome": "empresas",
+      "passos": [
+        {
+          "ir": "/empresas"
+        }
+      ]
+    },
+    {
+      "nome": "baixar",
+      "passos": [
+        {
+          "ir": "/baixar"
+        }
+      ]
+    },
+    {
+      "nome": "privacidade",
+      "passos": [
+        {
+          "ir": "/privacidade"
+        }
+      ]
+    },
+    {
+      "nome": "termos",
+      "passos": [
+        {
+          "ir": "/termos"
+        }
+      ]
+    },
+    {
+      "nome": "404",
+      "passos": [
+        {
+          "ir": "/nao-existe"
+        }
+      ]
+    }
   ]
 }

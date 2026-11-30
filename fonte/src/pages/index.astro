@@ -1,148 +1,202 @@
 ---
 import Base from '../layouts/Base.astro';
 import BotaoBaixar from '../components/BotaoBaixar.astro';
-import Faixa from '../components/Faixa.astro';
-import PrintGrande from '../components/PrintGrande.astro';
-import { APPS, srcset } from '../apps';
-import { SITE } from '../config';
+import PortaI from '../components/PortaI.astro';
+import { SITE, linkBaixar } from '../config';
 import '../styles/movimento.css';
 import '../styles/lqip.css';
-// rodada 6 (iPhone pelo relay): imagem nunca espera chegar na tela pra começar a baixar; avif + webp em 800/1200/1600
+
+// Repaginada de 30/11 (ramo redesign-2026-11-30): versão "Cinza-azulado" escolhida pelo Gustavo, com a entrada
+// no prédio e o Incipit de fundo da versão "Grafite quente". Desenho no pen.dev:
+// D:\ferramentas\incipithouse-redesign-saida\direcoes\redesign-site.pen (telas V4 e V1).
 const ss = (n: string, ext: string) => [800, 1200, 1600].map((w) => `/img/${n}-${w}.${ext} ${w}w`).join(', ');
 
-// protótipo animado (ramo prototipo-animado-reel): a palavra Incipit gigante, letra por letra, só de enfeite
-const LETRAS = [...'Incipit'];
-// título do topo quebrado em palavras pra entrar uma de cada vez; o h1 guarda a frase inteira no aria-label
-const TITULO = [{ t: 'A' }, { t: 'casa' }, { t: 'onde' }, { t: 'tudo' }, { t: 'começa!', em: true }];
-// no celular cada app aparece com o print da versão de celular dele (o Play, que não tem, com o recorte legível da tela de Clipes)
-const CELULAR: Record<string, { src: string; w: number; h: number; alt: string }> = {
-  hub: { src: '/img/hub-celular-780.webp', w: 780, h: 1068, alt: 'Incipit Hub numa empresa de demonstração: no computador, a tela Trabalhos com as colunas A fazer, Andando e Feito; no celular, o Início com a agenda do dia' },
-  code: { src: '/img/code-celular-780.webp', w: 780, h: 1048, alt: 'Incipit Code: no computador, o Construtor fazendo a página de uma padaria de exemplo; no celular, o prédio com o Organizador, o Redator e o Pesquisador esperando sua resposta' },
-  play: { src: '/img/play-celular-410.webp', w: 323, h: 289, alt: 'Incipit Play: no computador, a tela de Clipes com o atalho Alt+F8 pronto pra clipar; no celular, o clipe do PS5 guardado, com o botão Assistir' },
-};
+const APPS = [
+  {
+    id: 'hub', nome: 'Incipit Hub', estado: 'Em breve', espera: true,
+    texto: 'O escritório virtual da sua empresa. Agenda, tarefas, clientes e equipe ficam num lugar só, e você sabe o que está andando sem perguntar pra ninguém.',
+    pc: { n: 'hub-trabalhos', w: 1280, h: 800 }, cel: { webp: '/img/hub-celular-780.webp', avif: '/img/hub-celular-780.avif', w: 780, h: 1068 },
+    alt: 'Incipit Hub numa empresa de demonstração: a tela Trabalhos com as colunas A fazer, Andando e Feito; no celular, o Início com a agenda do dia',
+  },
+  {
+    id: 'code', nome: 'Incipit Code', estado: 'Instala agora',
+    texto: 'Você escreve o que quer pronto e até quando. Um ajudante faz, te mostra, e você aprova ou pede ajuste. Dá pra deixar vários trabalhando lado a lado e marcar tarefa pra rodar sozinha no horário.',
+    extra: 'Usa a sua conta do Claude, Pro ou Max.',
+    pc: { n: 'code-conversa-navegador', w: 1008, h: 816 }, cel: { webp: '/img/code-celular-780.webp', avif: '/img/code-celular-780.avif', w: 780, h: 1048 },
+    alt: 'Incipit Code: o Construtor fazendo a página de uma padaria de exemplo; no celular, o prédio com os ajudantes esperando sua resposta',
+  },
+  {
+    id: 'play', nome: 'Incipit Play', estado: 'Instala agora',
+    texto: 'Jogue o seu PS4 ou PS5 no computador. Quando sair um lance bom, aperta Alt+F8 e o clipe já está salvo. Em breve o Play também edita: você diz o que quer do clipe e ele devolve o vídeo em pé, com legenda, pronto pra postar.',
+    pc: { n: 'play-playstation', w: 1280, h: 480 }, cel: { webp: '/img/play-celular-410.webp', avif: '/img/play-celular-323.avif', w: 323, h: 289 },
+    alt: 'Incipit Play: um PS5 da rede achado, pronto pra jogar no computador; no celular, um clipe guardado com o botão Assistir',
+  },
+];
+// a lista do painel Seus apps (a mesma tela do Instalador, em HTML: nítida no celular e com o texto de hoje)
+const SEUS = [
+  { nome: 'Incipit Code', linha: 'Seus ajudantes trabalhando no computador.', bt: 'Instalar', on: true, icone: 'code' },
+  { nome: 'Incipit Hub', linha: 'O escritório virtual da sua empresa.', bt: 'Em breve', on: false, icone: 'hub' },
+  { nome: 'Incipit Play', linha: 'O seu PS4 ou PS5 no computador.', bt: 'Instalar', on: true, icone: 'play' },
+];
+const PLANOS = [
+  { id: 'gratis', nome: 'Grátis', preco: 'R$ 0', quem: 'Pra quem quer começar hoje',
+    texto: 'Sem tirar o cartão. Vem o Play inteiro e o Code com quantos ajudantes você quiser. No horário, dá pra marcar até 2 tarefas. O Hub entra aqui quando sair.',
+    bt: 'Baixar grátis', href: linkBaixar() },
+  { id: 'vitalicio', nome: 'Vitalício', preco: 'R$ 497', sob: 'pago uma vez', quem: 'Pra quem já vive no Code', destaque: true,
+    texto: 'E quer deixar o trabalho rodando sozinho. As tarefas no horário ficam sem limite e a licença vale em até 3 computadores seus, com as atualizações da versão 1 inteira.',
+    extra: 'Por enquanto a compra é por e-mail com a gente.', bt: 'Quero o vitalício', href: '/planos#comprar' },
+  { id: 'enterprise', nome: 'Enterprise', preco: 'Por contrato', quem: 'Pra empresa com o time inteiro',
+    texto: 'A gente instala junto e dá suporte com prazo. O que cada pessoa pede aos ajudantes fica guardado nos computadores da empresa, e o preço sai num contrato depois de uma conversa.',
+    bt: 'Falar com a gente', href: '/empresas' },
+];
+// promoção (Gustavo, 30/11): a data ele ainda escolhe; nada de contador enquanto a venda online não estiver ligada
+const SELO = 'R$ 497 nas 200 primeiras licenças ou até __/__, o que vier primeiro. Depois, R$ 697.';
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Incipit House', url: 'https://incipithouse.com.br', slogan: SITE.slogan },
-  {
-    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Incipit', operatingSystem: 'Windows 10, Windows 11',
-    applicationCategory: 'BusinessApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
-  },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Incipit', operatingSystem: 'Windows 10, Windows 11',
+    applicationCategory: 'BusinessApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } },
 ];
+const ICONE: Record<string, string> = {
+  code: 'M4 17l6-5-6-5M12 19h8',
+  hub: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6',
+  play: 'M6 12h4M8 10v4M15 11h.01M18 13h.01M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 6A3 3 0 0 0 5 18a3 3 0 0 0 2.4-1.2L9 15h6l1.6 1.8A3 3 0 0 0 19 18a3 3 0 0 0 2.9-3.4l-.6-6A4 4 0 0 0 17.3 5z',
+};
 ---
 
 <Base
   title="Incipit House · A casa onde tudo começa!"
-  description="Baixe o Incipit Instalador: um clique instala o Incipit Code ou o Incipit Play. O Incipit Hub chega em breve. Grátis, pra Windows 10 e 11."
+  description="Ajudantes de IA trabalhando no seu computador e o seu PlayStation no PC, pelo mesmo instalador. Grátis, pra Windows 10 e 11."
   jsonLd={jsonLd}
   movimento
 >
-  <section class="abre caixa" data-abre>
-    <div class="abre-grade">
-      <div class="abre-texto rota">
-        <h1 class="titulo-topo parada" aria-label="A casa onde tudo começa!">{TITULO.map((w, i) => (
-          <>{i > 0 && ' '}{w.em ? <em class="palavra" aria-hidden="true">{w.t}</em> : <span class="palavra" aria-hidden="true">{w.t}</span>}</>
-        ))}</h1>
+  <section class="h-topo" aria-labelledby="t-topo">
+    <p class="gigante" aria-hidden="true"><span></span><span></span><span></span></p>
+    <div class="caixa h-topo-grade">
+      <div class="h-topo-texto">
+        <h1 class="h-titulo" id="t-topo">A casa onde tudo <em>começa!</em></h1>
+        <p class="h-apoio">Aqui você põe ajudantes de IA pra trabalhar no seu computador e joga o seu PlayStation no PC, tudo pelo mesmo instalador. É grátis.</p>
+        <div class="h-acao"><BotaoBaixar /></div>
       </div>
-      <div class="abre-acao rota">
-        <BotaoBaixar />
-      </div>
-      <div class="abre-imagem batente">
+      <div class="h-predio">
         <picture>
-          <source type="image/avif" srcset={ss('01-capa', 'avif')} sizes="(max-width: 860px) 100vw, 58vw" />
-          <img class="lqip-01-capa" src="/img/01-capa-1600.webp" srcset={ss('01-capa', 'webp')} sizes="(max-width: 860px) 100vw, 58vw"
-            width="1600" height="900" alt="Pintura de uma rua de noite na hora azul: um prédio art déco com a porta aberta e acesa em azul, calçada de ondas portuguesas e janelas acesas."
+          <source type="image/avif" srcset={ss('01-capa', 'avif')} sizes="(max-width: 860px) 100vw, 48vw" />
+          <img class="lqip-01-capa" src="/img/01-capa-1600.webp" srcset={ss('01-capa', 'webp')} sizes="(max-width: 860px) 100vw, 48vw"
+            width="1600" height="900" alt="Pintura de uma rua de noite: um prédio art déco com a porta aberta e acesa em azul, calçada de ondas portuguesas e janelas acesas."
             fetchpriority="high" decoding="async" data-paralaxe />
         </picture>
       </div>
     </div>
   </section>
 
-  <Faixa />
-
-  <section class="secao caixa" id="apps" aria-labelledby="t-apps">
-    <h2 class="titulo-secao" id="t-apps">Nossos <em>apps:</em></h2>
-    <p class="texto-secao">Cada um faz uma coisa bem feita. Hoje o Instalador traz o Code e o Play. O Hub entra pelo mesmo Instalador quando sair, e os três se atualizam juntos.</p>
-    <div class="palco" data-palco>
-    <div class="palco-cena">
-    <ol class="palco-rota" aria-hidden="true">{APPS.map(() => <li></li>)}</ol>
-    {APPS.map((a) => (
-      <article class="sala entra" aria-labelledby={`t-${a.id}`} data-sala>
-        <PrintGrande print={a.casaH && a.print ? a.print : a.casa} alt={CELULAR[a.id].alt} w={a.w} h={a.casaH && a.print ? a.h : (a.casaH ?? a.h)} celular={CELULAR[a.id]} cedo />
-        <div class="sala-texto">
-          <p class="etiqueta">{a.emBreve ? 'Em breve' : 'Instala agora'}</p>
-          <h3 class="titulo-sala" id={`t-${a.id}`}>{a.nome}</h3>
-          <p class="texto-secao">{a.linha}</p>
-          <a class="bt acao-secao" href={`/${a.id}`}>Conhecer o {a.nome.replace('Incipit ', '')}</a>
+  <section class="h-entrada" aria-label="Seus apps, dentro do Instalador" data-entrada>
+    <div class="h-palco">
+      <div class="h-porta" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset={ss('01-capa', 'avif')} sizes="100vw" />
+          <img src="/img/01-capa-1600.webp" srcset={ss('01-capa', 'webp')} sizes="100vw" width="1600" height="900" alt="" decoding="async" data-camera />
+        </picture>
+        <div class="h-luz" data-luz></div>
+      </div>
+      <div class="painel" data-painel>
+        <div class="painel-lado" aria-hidden="true">
+          <span class="painel-marca"><PortaI id="porta-painel" />Incipit</span>
+          <span class="painel-item ativo">Apps</span>
+          <span class="painel-item">Planos</span>
+          <span class="painel-item">Para empresas</span>
         </div>
-      </article>
-    ))}
-    </div>
-    </div>
-  </section>
-
-  <section class="secao caixa entra faixa-instalador" aria-labelledby="t-instalador">
-    <div class="faixa-instalador-texto">
-      <h2 class="titulo-secao" id="t-instalador">Instalador <em>Incipit:</em></h2>
-      <p class="texto-secao">O Instalador é o lugar dos seus apps. Ele instala na sua conta do Windows, sem pedir administrador, confere cada app contra a lista de versões assinada antes de instalar e avisa quando sai versão nova.</p>
-      <div class="acao-secao"><BotaoBaixar /></div>
-    </div>
-    <div class="pouso" data-pouso>
-      <PrintGrande print="instalador-apps" w={840} h={600} alt="Tela Seus apps do Incipit Instalador, com o Incipit Code e o Incipit Play prontos pra instalar e o Incipit Hub marcado como em breve." />
-      {APPS.map((a) => (
-        <img class={`voa voa-${a.id}`} src={`/img/${a.casa}-640.webp`} width="640" height={Math.round(640 * (a.casaH ?? a.h) / a.w)} alt="" aria-hidden="true" loading="lazy" decoding="async" data-voa={a.id} />
-      ))}
-    </div>
-  </section>
-
-  <section class="secao caixa entra" aria-labelledby="t-planos">
-    <h2 class="titulo-secao" id="t-planos">O grátis é <em>completo.</em></h2>
-    <p class="texto-secao">Quem quiser mais paga uma vez e fica com a licença. Sem assinatura.</p>
-    <ul class="lista">
-      <li>
-        <div class="linha-app">
-          <h3>Grátis</h3>
-          <p>R$ 0. O Code e o Play inteiros, tudo no seu computador. O Hub entra no grátis quando sair.</p>
-          <a class="bt bt-pequeno" href="/planos#gratis">Ver o que tem</a>
+        <div class="painel-corpo">
+          <p class="painel-titulo">Seus apps</p>
+          <ul class="painel-lista">
+            {SEUS.map((s) => (
+              <li class:list={['painel-linha', { 'painel-linha-ativa': s.nome === 'Incipit Code' }]}>
+                <span class="painel-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={ICONE[s.icone]} /></svg></span>
+                <span class="painel-texto"><strong>{s.nome}</strong><span>{s.linha}</span></span>
+                <span class:list={['painel-bt', { on: s.on }]}>{s.bt}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </li>
-      <li>
-        <div class="linha-app">
-          <h3>Vitalício</h3>
-          <p>R$ 497 nas 200 primeiras licenças, depois R$ 697. Paga uma vez.</p>
-          <a class="bt bt-pequeno" href="/planos#vitalicio">Ver o vitalício</a>
-        </div>
-      </li>
-      <li>
-        <div class="linha-app">
-          <h3>Enterprise</h3>
-          <p>Por contrato, pra empresa que põe o time inteiro nos apps.</p>
-          <a class="bt bt-pequeno" href="/empresas">Para empresas</a>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="secao caixa entra" aria-labelledby="t-empresas">
-    <div class="faixa-pintura">
-      <img class="revela lqip-07-resolver" src="/img/07-resolver-1600.webp" srcset={ss('07-resolver', 'webp')} sizes="(max-width: 860px) 100vw, 58vw"
-        width="1600" height="900" alt="" fetchpriority="low" decoding="async" />
-      <div>
-        <p class="etiqueta">Para empresas</p>
-        <h2 class="titulo-secao" id="t-empresas">O time inteiro, com o dado <em>em casa.</em></h2>
-        <p class="texto-secao">Tudo liberado pra cada pessoa, o registro do que foi pedido guardado na empresa e implantação com a gente.</p>
-        <a class="bt acao-secao" href="/empresas">Falar com a gente</a>
       </div>
     </div>
   </section>
 
-  <section class="cena-final" aria-labelledby="t-final" data-final>
-    <img class="lqip-05-andando" src="/img/05-andando-1600.webp" srcset={ss('05-andando', 'webp')} sizes="100vw" width="1600" height="900" alt="" fetchpriority="low" decoding="async" data-paralaxe-final />
+  <section class="h-apps" id="apps" aria-labelledby="t-apps" data-rodizio>
+    <p class="gigante gigante-apps" aria-hidden="true"><span></span><span></span><span></span></p>
     <div class="caixa">
-      <h2 class="titulo-secao" id="t-final">A porta está <em>aberta.</em></h2>
-      <p class="texto-secao">Baixe o Instalador e instale o Code e o Play. O Hub chega em breve.</p>
-      <BotaoBaixar />
+      <div class="h-apps-cabeca">
+        <h2 class="h-secao" id="t-apps">Nossos apps:</h2>
+        <div class="abas-caixa">
+          <div class="abas" role="tablist" aria-label="Nossos apps">
+            {APPS.map((a, i) => (
+              <button class="aba" role="tab" type="button" id={`aba-${a.id}`} aria-controls={`app-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{a.nome.replace('Incipit ', '')}</button>
+            ))}
+          </div>
+          <div class="tempo" aria-hidden="true"><span data-tempo></span></div>
+        </div>
+      </div>
+      <div class="palco-apps">
+        {APPS.map((a, i) => (
+          <div class="app" role="tabpanel" id={`app-${a.id}`} aria-labelledby={`aba-${a.id}`} data-app data-ativo={i === 0 ? '' : undefined}>
+            <div class="app-texto">
+              <p class:list={['app-estado', { espera: a.espera }]}>{a.estado}</p>
+              <h3 class="app-nome">{a.nome}</h3>
+              <p class="app-linha">{a.texto}</p>
+              {a.extra && <p class="app-extra">{a.extra}</p>}
+              <a class="bt bt-pequeno app-link" href={`/${a.id}`}>Conhecer o {a.nome.replace('Incipit ', '')}</a>
+            </div>
+            <div class:list={['app-tela', `app-tela-${a.id}`]}>
+              <picture>
+                <source media="(max-width: 860px)" type="image/avif" srcset={a.cel.avif} width={a.cel.w} height={a.cel.h} />
+                <source media="(max-width: 860px)" srcset={a.cel.webp} width={a.cel.w} height={a.cel.h} />
+                <img src={`/img/${a.pc.n}-1280.webp`} srcset={`/img/${a.pc.n}-640.webp 640w, /img/${a.pc.n}-1280.webp 1280w`} sizes="(max-width: 860px) 100vw, 760px"
+                  width={a.pc.w} height={a.pc.h} alt={a.alt} decoding="async" />
+              </picture>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
-  <p class="gigante gigante-fim entra" aria-hidden="true">{LETRAS.map((l) => <span>{l}</span>)}</p>
+
+  <section class="h-instalador" aria-labelledby="t-instalador">
+    <div class="caixa h-instalador-grade">
+      <div class="h-instalador-texto">
+        <h2 class="h-secao" id="t-instalador">Instalador Incipit:</h2>
+        <p class="h-apoio">Você escolhe o app, ele instala na hora e avisa quando sai versão nova. Não pede senha de administrador.</p>
+        <div class="h-acao"><BotaoBaixar /></div>
+      </div>
+      <div class="h-instalador-pintura">
+        <img class="lqip-07-resolver" src="/img/07-resolver-1600.webp" srcset={ss('07-resolver', 'webp')} sizes="(max-width: 860px) 100vw, 50vw"
+          width="1600" height="900" alt="" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="h-planos caixa" aria-labelledby="t-planos">
+    <div class="h-planos-cabeca">
+      <h2 class="h-secao" id="t-planos">Comece grátis e pague uma vez só se quiser mais.</h2>
+      <p class="h-apoio">Sem mensalidade.</p>
+    </div>
+    <ul class="cartoes">
+      {PLANOS.map((p) => (
+        <li class:list={['cartao', { 'cartao-destaque': p.destaque }]} id={`p-${p.id}`}>
+          {p.destaque && (
+            <div class="selo">
+              <p class="selo-rotulo">Preço de lançamento</p>
+              <p class="selo-texto">{SELO}</p>
+            </div>
+          )}
+          <h3 class="cartao-nome">{p.nome}</h3>
+          <p class="cartao-preco">{p.preco}{p.sob && <span class="cartao-sob">{p.sob}</span>}</p>
+          <p class="cartao-quem">{p.quem}</p>
+          <p class="cartao-texto">{p.texto}</p>
+          {p.extra && <p class="cartao-extra">{p.extra}</p>}
+          <a class:list={['bt', 'cartao-bt', { 'bt-forte': p.destaque }]} href={p.href}>{p.bt}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="nota">O Claude de cada pessoa é contratado à parte, direto com a Anthropic. Nada dele é cobrado pelo Incipit.</p>
+  </section>
   <script is:inline src="/js/movimento.js" defer></script>
 </Base>
