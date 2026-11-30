@@ -6,6 +6,9 @@ import PrintGrande from '../components/PrintGrande.astro';
 import { APPS, srcset } from '../apps';
 import { SITE } from '../config';
 import '../styles/movimento.css';
+import '../styles/lqip.css';
+// rodada 6 (iPhone pelo relay): imagem nunca espera chegar na tela pra começar a baixar; avif + webp em 800/1200/1600
+const ss = (n: string, ext: string) => [800, 1200, 1600].map((w) => `/img/${n}-${w}.${ext} ${w}w`).join(', ');
 
 // protótipo animado (ramo prototipo-animado-reel): a palavra Incipit gigante, letra por letra, só de enfeite
 const LETRAS = [...'Incipit'];
@@ -44,9 +47,12 @@ const jsonLd = [
         <BotaoBaixar />
       </div>
       <div class="abre-imagem batente">
-        <img src="/img/01-capa-1600.webp" srcset={srcset('01-capa', 800, 1600)} sizes="(max-width: 860px) 100vw, 58vw"
-          width="1600" height="900" alt="Pintura de uma rua de noite na hora azul: um prédio art déco com a porta aberta e acesa em azul, calçada de ondas portuguesas e janelas acesas."
-          fetchpriority="high" decoding="async" data-paralaxe />
+        <picture>
+          <source type="image/avif" srcset={ss('01-capa', 'avif')} sizes="(max-width: 860px) 100vw, 58vw" />
+          <img class="lqip-01-capa" src="/img/01-capa-1600.webp" srcset={ss('01-capa', 'webp')} sizes="(max-width: 860px) 100vw, 58vw"
+            width="1600" height="900" alt="Pintura de uma rua de noite na hora azul: um prédio art déco com a porta aberta e acesa em azul, calçada de ondas portuguesas e janelas acesas."
+            fetchpriority="high" decoding="async" data-paralaxe />
+        </picture>
       </div>
     </div>
   </section>
@@ -61,7 +67,7 @@ const jsonLd = [
     <ol class="palco-rota" aria-hidden="true">{APPS.map(() => <li></li>)}</ol>
     {APPS.map((a) => (
       <article class="sala entra" aria-labelledby={`t-${a.id}`} data-sala>
-        <PrintGrande print={a.casaH && a.print ? a.print : a.casa} alt={CELULAR[a.id].alt} w={a.w} h={a.casaH && a.print ? a.h : (a.casaH ?? a.h)} celular={CELULAR[a.id]} />
+        <PrintGrande print={a.casaH && a.print ? a.print : a.casa} alt={CELULAR[a.id].alt} w={a.w} h={a.casaH && a.print ? a.h : (a.casaH ?? a.h)} celular={CELULAR[a.id]} cedo />
         <div class="sala-texto">
           <p class="etiqueta">{a.emBreve ? 'Em breve' : 'Instala agora'}</p>
           <h3 class="titulo-sala" id={`t-${a.id}`}>{a.nome}</h3>
@@ -118,8 +124,8 @@ const jsonLd = [
 
   <section class="secao caixa entra" aria-labelledby="t-empresas">
     <div class="faixa-pintura">
-      <img class="revela" src="/img/07-resolver-1600.webp" srcset={srcset('07-resolver', 800, 1600)} sizes="(max-width: 860px) 100vw, 58vw"
-        width="1600" height="900" alt="" loading="lazy" decoding="async" />
+      <img class="revela lqip-07-resolver" src="/img/07-resolver-1600.webp" srcset={ss('07-resolver', 'webp')} sizes="(max-width: 860px) 100vw, 58vw"
+        width="1600" height="900" alt="" fetchpriority="low" decoding="async" />
       <div>
         <p class="etiqueta">Para empresas</p>
         <h2 class="titulo-secao" id="t-empresas">O time inteiro, com o dado <em>em casa.</em></h2>
@@ -130,7 +136,7 @@ const jsonLd = [
   </section>
 
   <section class="cena-final" aria-labelledby="t-final" data-final>
-    <img src="/img/05-andando-1600.webp" srcset={srcset('05-andando', 800, 1600)} sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async" data-paralaxe-final />
+    <img class="lqip-05-andando" src="/img/05-andando-1600.webp" srcset={ss('05-andando', 'webp')} sizes="100vw" width="1600" height="900" alt="" fetchpriority="low" decoding="async" data-paralaxe-final />
     <div class="caixa">
       <h2 class="titulo-secao" id="t-final">A porta está <em>aberta.</em></h2>
       <p class="texto-secao">Baixe o Instalador e instale o Code e o Play. O Hub chega em breve.</p>

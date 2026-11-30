@@ -60,9 +60,8 @@
   // terminava fora da vista; o site.js sozinho só soltava com 10% dela na tela) ----
   var ioEntra = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.removeAttribute('data-espera'); ioEntra.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -4% 0px' }); // solta quando a seção já entrou um pouco na tela: a entrada acontece à vista
-  // os apps ficam de fora: eles soltam pelo site.js, com 10% deles já na tela, pra a moldura subir e acender à vista
-  $$('.entra').forEach(function (el) { if (!el.hasAttribute('data-sala')) ioEntra.observe(el); });
+  }, { rootMargin: '0px', threshold: 0 }); // solta no instante em que a seção aponta na tela (rodada 6: mais cedo; a entrada mais longa faz ela acontecer à vista)
+  $$('.entra').forEach(function (el) { ioEntra.observe(el); });
 
   // ---- imagens: decodificadas antes de chegar na tela (sem engasgo na hora em que aparecem) ----
   var ioImg = new IntersectionObserver(function (es) {

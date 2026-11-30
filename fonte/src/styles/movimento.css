@@ -29,6 +29,7 @@
 /* o cabeçalho (e a gaveta do menu do celular) fica sempre por cima do topo, mesmo com a animação de entrada */
 .cabeca { position: relative; z-index: 20; }
 .abre-imagem { position: relative; z-index: 1; }
+.abre-imagem.batente > picture { display: contents; } /* a <picture> do avif não muda o layout do topo */
 .abre-imagem.batente, .faixa-pintura { overflow: hidden; } /* a imagem que assenta (escala) não passa da borda nem abre rolagem de lado */
 .pouso { max-width: 900px; } /* o mesmo tamanho da janela do Instalador: o centro dela é o centro do pouso */
 
@@ -113,6 +114,17 @@
   .mov .sala .sala-texto { transition: opacity 700ms var(--ease-out) 180ms, translate 800ms var(--ease-out) 180ms; }
   .mov .sala.entra[data-espera] .porta-print { opacity: 0; translate: 0 56px; scale: 0.94; }
   .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 32px; }
+  /* celular (rodada 6, "a animação quase não dá pra ver" no iPhone): mais distância e mais tempo, começando
+     assim que a moldura aponta na tela; nada fica escondido esperando imagem (o fundo borrado segura o lugar) */
+  @media (max-width: 860px) {
+    .mov .sala .porta-print { transition: opacity 1000ms var(--ease-out), translate 1200ms var(--ease-out), scale 1200ms var(--ease-out); }
+    .mov .sala .sala-texto { transition: opacity 900ms var(--ease-out) 220ms, translate 1100ms var(--ease-out) 220ms; }
+    .mov .sala.entra[data-espera] .porta-print { opacity: 0; translate: 0 90px; scale: 0.9; }
+    .mov .sala.entra[data-espera] .sala-texto { opacity: 0; translate: 0 48px; }
+    .mov .entra[data-espera] .lista > li { translate: 0 56px; }
+    .mov .lista > li { transition-duration: 1000ms; }
+    .mov .revela { transition: opacity 1100ms var(--ease-out) 60ms, scale 1500ms var(--ease-out) 60ms; }
+  }
 
   /* ===== computador: palco preso, voo pro Instalador, paralaxe ===== */
   @media (min-width: 861px) {
