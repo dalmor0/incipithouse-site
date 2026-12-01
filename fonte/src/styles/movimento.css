@@ -201,3 +201,8 @@ html:not(.mov) .painel, html:not(.mov) [data-paralaxe] { opacity: 1 !important; 
   .painel-linha { grid-template-columns: 40px minmax(0, 1fr); row-gap: 10px; }
   .painel-bt { grid-column: 2; justify-self: start; }
 }
+
+/* 01/12: prints V01 (16:10) inteiros, sem cortar a direita em nenhuma largura; selo sem órfã */
+.app-tela img:not([height='480']) { height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
+@media (max-width: 860px) { .app-tela img:not([height='480']) { height: auto; } .app-tela:has(source[media]) img { min-height: 0; } }
+.selo-texto { text-wrap: balance; }

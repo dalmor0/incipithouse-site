@@ -15,15 +15,15 @@ const APPS = [
   {
     id: 'hub', nome: 'Incipit Hub', estado: 'Em breve', espera: true,
     texto: 'O escritório virtual da sua empresa. Agenda, tarefas, clientes e equipe ficam num lugar só, e você sabe o que está andando sem perguntar pra ninguém.',
-    pc: { n: 'hub-trabalhos', w: 1280, h: 800 }, cel: { webp: '/img/hub-celular-780.webp', avif: '/img/hub-celular-780.avif', w: 780, h: 1068 },
-    alt: 'Incipit Hub numa empresa de demonstração: a tela Trabalhos com as colunas A fazer, Andando e Feito; no celular, o Início com a agenda do dia',
+    pc: { n: 'hub-galeria', w: 1280, h: 800 }, cel: { webp: '/img/hub-celular-780.webp', avif: '/img/hub-celular-780.avif', w: 780, h: 1068 },
+    alt: 'Incipit Hub numa empresa de demonstração: a galeria de ajudantes, pessoas e bichos, cada um na sua mesa; no celular, o Início com o escritório e o que espera você',
   },
   {
     id: 'code', nome: 'Incipit Code', estado: 'Instala agora',
     texto: 'Você escreve o que quer pronto e até quando. Um ajudante faz, te mostra, e você aprova ou pede ajuste. Dá pra deixar vários trabalhando lado a lado e marcar tarefa pra rodar sozinha no horário.',
     extra: 'Usa a sua conta do Claude, Pro ou Max.',
-    pc: { n: 'code-conversa-navegador', w: 1008, h: 816 }, cel: { webp: '/img/code-celular-780.webp', avif: '/img/code-celular-780.avif', w: 780, h: 1048 },
-    alt: 'Incipit Code: o Construtor fazendo a página de uma padaria de exemplo; no celular, o prédio com os ajudantes esperando sua resposta',
+    pc: { n: 'code-conversa', w: 1280, h: 800 }, cel: { webp: '/img/code-celular-780.webp', avif: '/img/code-celular-780.avif', w: 780, h: 1048 },
+    alt: 'Incipit Code: a conversa com o Meu Claude, com o passo a passo do que ele está fazendo; no celular, a sala com os ajudantes e o que espera sua resposta',
   },
   {
     id: 'play', nome: 'Incipit Play', estado: 'Instala agora',
@@ -49,8 +49,8 @@ const PLANOS = [
     texto: 'A gente instala junto e dá suporte com prazo. O que cada pessoa pede aos ajudantes fica guardado nos computadores da empresa, e o preço sai num contrato depois de uma conversa.',
     bt: 'Falar com a gente', href: '/empresas' },
 ];
-// promoção (Gustavo, 30/11): a data ele ainda escolhe; nada de contador enquanto a venda online não estiver ligada
-const SELO = 'R$ 497 nas 200 primeiras licenças ou até __/__, o que vier primeiro. Depois, R$ 697.';
+// promoção (Gustavo, 01/12): vale pros primeiros 100, sem data e sem contador (nem prometer que acaba em 100)
+const SELO = 'R$ 497 pros primeiros 100. Depois, R$ 697.';
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Incipit House', url: 'https://incipithouse.com.br', slogan: SITE.slogan },
