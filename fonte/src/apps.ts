@@ -13,6 +13,8 @@ export interface App {
   h: number;
   emBreve?: boolean; // ainda não instala pelo Instalador
   casaH?: number; // altura do print da sala, quando ele é recortado
+  printH?: number; // altura do print principal, quando ele é recortado
+  celular?: { src: string; w: number; h: number }; // recorte de celular do print principal
 }
 
 export const APPS: App[] = [
@@ -28,6 +30,7 @@ export const APPS: App[] = [
     w: 1440,
     h: 900,
     emBreve: true,
+    celular: { src: '/img/hub-celular-780.webp', w: 780, h: 1068 },
   },
   {
     id: 'code',
@@ -40,6 +43,7 @@ export const APPS: App[] = [
     casaAlt: 'Tela Painéis do Incipit Code: quatro ajudantes trabalhando lado a lado, cada um no seu terminal',
     w: 1280,
     h: 800,
+    celular: { src: '/img/code-celular-780.webp', w: 780, h: 1048 },
   },
   {
     id: 'play',
@@ -53,6 +57,8 @@ export const APPS: App[] = [
     casaAlt: 'Aba PlayStation do Incipit Play: um PS5 da rede achado, em repouso, com os botões PIN do console e Jogar',
     w: 1280,
     h: 800,
+    printH: 680,
+    celular: { src: '/img/play-clipes-cel-542.webp', w: 542, h: 533 },
   },
 ];
 

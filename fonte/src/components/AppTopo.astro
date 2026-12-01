@@ -24,5 +24,5 @@ const { app, itens, legenda } = Astro.props;
   </div>
 </section>
 <section class="caixa secao-print">
-  <PrintGrande print={app.print ?? ''} alt={app.printAlt} legenda={legenda} />
+  <PrintGrande print={app.print ?? ''} alt={app.printAlt} legenda={legenda} celular={app.celular} h={app.printH ?? 800} />
 </section>

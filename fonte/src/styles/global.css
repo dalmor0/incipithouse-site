@@ -529,3 +529,19 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 500; letter-spacing: -0.03em
 
 /* 01/12: prints V01 (16:10) inteiros no celular */
 @media (max-width: 860px) { .porta-moldura.larga img { aspect-ratio: auto; object-fit: contain; } }
+
+/* 01/12 conserto: Planos com preço forte (família do cartão da home) e o bloco de compra na grade da tabela */
+@media (min-width: 861px) { .plano { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) 200px; } }
+.plano .h3-plano { font-size: 24px; }
+.plano .preco { font: 500 clamp(40px, 4vw, 52px)/1 var(--sans); letter-spacing: -0.04em; margin-top: 12px; }
+#vitalicio .plano .preco { color: var(--destaque); }
+.plano .preco.preco-texto { font-size: 30px; letter-spacing: -0.02em; margin-top: 14px; }
+.plano ul, .plano .resumo { max-width: 66ch; }
+@media (min-width: 861px) { .comprar.dois { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) 200px; gap: 8px 40px; } }
+/* telas de app no celular: recorte de celular, centrado e legível */
+@media (max-width: 860px) { .porta-print:has(.tem-celular) { max-width: 340px; margin-inline: auto; } }
+
+/* 01/12 conserto, rodada 2: a faixa final encosta no rodapé; linhas sem palavra sozinha */
+main:has(> .cena-final:last-child) + .rodape { margin-top: 0; }
+p, li { text-wrap: pretty; }
+@media (max-width: 360px) { .abre-acao .bt-forte, .acao-secao .bt-forte { font-size: 18px; padding: 0 20px; } }

@@ -120,7 +120,7 @@
     if (ent && vistos.has(ent) && cam && luz && painel) {
       var p = m.pEnt;
       // a câmera vai até a porta (0 a 0,55) e a pintura some atrás da luz (0,48 a 0,68)
-      var c = emIn(clamp(p / 0.55, 0, 1));
+      var c = Math.pow(clamp(p / 0.55, 0, 1), 1.3); // começa a andar já no primeiro toque de rolagem (cena de 190svh)
       cam.style.transform = 'scale(' + (1 + 1.9 * c).toFixed(4) + ')';
       cam.style.opacity = (1 - clamp((p - 0.48) / 0.2, 0, 1)).toFixed(3);
       // a luz da porta acende e apaga em volta da troca

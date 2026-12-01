@@ -1,5 +1,5 @@
 // incipithouse.com.br · compra do vitalício pelo Mercado Pago (ficha 2026-11-17-incipit-monetizacao).
-// Na página de planos: lê o preço e o contador de fundador do servidor de licença e abre o pagamento.
+// Na página de planos: lê o preço do servidor de licença e abre o pagamento.
 // Na página /compra: mostra o estado da compra e a chave quando aprova. O preço vale só o do servidor.
 (function () {
   var meta = document.querySelector('meta[name="incipit-licenca"]');
@@ -30,8 +30,9 @@
         if (!p.a_venda) return;
         if (el) el.textContent = reais(p.preco);
         if (depois) {
-          if (p.fundador && p.fundador.restam > 0 && p.preco < p.cheio) {
-            depois.textContent = (p.fundador.restam === 1 ? 'resta 1' : 'restam ' + p.fundador.restam) + ' das ' + p.fundador.limite + ' licenças com esse preço; depois, ' + reais(p.cheio);
+          // sem contador de licenças: o texto é o do site (promoção "Pros primeiros 100"; o limite mora no servidor de licença, não aparece aqui)
+          if (p.preco < p.cheio) {
+            depois.textContent = 'Preço de lançamento: pros primeiros 100. Depois, ' + reais(p.cheio) + '.';
           } else depois.textContent = 'pago uma vez';
         }
         document.querySelectorAll('[data-rotulo-preco="' + id + '"]').forEach(function (b) { b.textContent = 'Comprar por ' + reais(p.preco); });
