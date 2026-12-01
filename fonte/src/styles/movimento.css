@@ -206,3 +206,15 @@ html:not(.mov) .painel, html:not(.mov) [data-paralaxe] { opacity: 1 !important; 
 .app-tela img:not([height='480']) { height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
 @media (max-width: 860px) { .app-tela img:not([height='480']) { height: auto; } .app-tela:has(source[media]) img { min-height: 0; } }
 .selo-texto { text-wrap: balance; }
+
+/* 01/12: tablet (600 a 860 px): botão do tamanho do texto, cartões de preço com largura de leitura, celular dos apps menor */
+@media (min-width: 600px) and (max-width: 860px) {
+  .h-acao .bt-forte { width: auto; }
+  .h-acao .meta { text-align: left; }
+  .cartoes { max-width: 560px; }
+  .cartao-bt { width: auto; align-self: flex-start; }
+}
+@media (max-width: 860px) {
+  .app-tela-hub, .app-tela-code { max-width: 360px; margin-inline: auto; background: transparent; }
+  .palco-apps { margin-top: 40px; }
+}

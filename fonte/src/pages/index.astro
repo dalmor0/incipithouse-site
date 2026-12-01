@@ -22,8 +22,8 @@ const APPS = [
     id: 'code', nome: 'Incipit Code', estado: 'Instala agora',
     texto: 'Você escreve o que quer pronto e até quando. Um ajudante faz, te mostra, e você aprova ou pede ajuste. Dá pra deixar vários trabalhando lado a lado e marcar tarefa pra rodar sozinha no horário.',
     extra: 'Usa a sua conta do Claude, Pro ou Max.',
-    pc: { n: 'code-conversa', w: 1280, h: 800 }, cel: { webp: '/img/code-celular-780.webp', avif: '/img/code-celular-780.avif', w: 780, h: 1048 },
-    alt: 'Incipit Code: a conversa com o Meu Claude, com o passo a passo do que ele está fazendo; no celular, a sala com os ajudantes e o que espera sua resposta',
+    pc: { n: 'code-paineis', w: 1280, h: 800 }, cel: { webp: '/img/code-celular-780.webp', avif: '/img/code-celular-780.avif', w: 780, h: 1048 },
+    alt: 'Incipit Code: os painéis com quatro ajudantes trabalhando lado a lado; no celular, a sala com os ajudantes e o que espera sua resposta',
   },
   {
     id: 'play', nome: 'Incipit Play', estado: 'Instala agora',
@@ -50,7 +50,7 @@ const PLANOS = [
     bt: 'Falar com a gente', href: '/empresas' },
 ];
 // promoção (Gustavo, 01/12): vale pros primeiros 100, sem data e sem contador (nem prometer que acaba em 100)
-const SELO = 'R$ 497 pros primeiros 100. Depois, R$ 697.';
+const SELO = 'Pros primeiros 100. Depois, R$ 697.';
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Incipit House', url: 'https://incipithouse.com.br', slogan: SITE.slogan },
@@ -125,7 +125,7 @@ const ICONE: Record<string, string> = {
     <p class="gigante gigante-apps" aria-hidden="true"><span></span><span></span><span></span></p>
     <div class="caixa">
       <div class="h-apps-cabeca">
-        <h2 class="h-secao" id="t-apps">Nossos apps:</h2>
+        <h2 class="h-secao" id="t-apps">Nossos apps</h2>
         <div class="abas-caixa">
           <div class="abas" role="tablist" aria-label="Nossos apps">
             {APPS.map((a, i) => (
@@ -162,7 +162,7 @@ const ICONE: Record<string, string> = {
   <section class="h-instalador" aria-labelledby="t-instalador">
     <div class="caixa h-instalador-grade">
       <div class="h-instalador-texto">
-        <h2 class="h-secao" id="t-instalador">Instalador Incipit:</h2>
+        <h2 class="h-secao" id="t-instalador">Instalador Incipit</h2>
         <p class="h-apoio">Você escolhe o app, ele instala na hora e avisa quando sai versão nova. Não pede senha de administrador.</p>
         <div class="h-acao"><BotaoBaixar /></div>
       </div>
