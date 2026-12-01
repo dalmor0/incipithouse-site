@@ -58,7 +58,7 @@ export const APPS: App[] = [
     w: 1280,
     h: 800,
     printH: 680,
-    celular: { src: '/img/play-clipes-cel-542.webp', w: 542, h: 533 },
+    celular: { src: '/img/play-clipes-cel-358.webp', w: 358, h: 333 },
   },
 ];
 

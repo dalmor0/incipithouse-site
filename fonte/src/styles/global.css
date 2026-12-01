@@ -545,3 +545,13 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 500; letter-spacing: -0.03em
 main:has(> .cena-final:last-child) + .rodape { margin-top: 0; }
 p, li { text-wrap: pretty; }
 @media (max-width: 360px) { .abre-acao .bt-forte, .acao-secao .bt-forte { font-size: 18px; padding: 0 20px; } }
+
+/* 01/12 conserto, rodada 3: tablet (601 a 860) com a figura de celular ao lado do texto, alinhada à esquerda como o resto */
+@media (min-width: 601px) and (max-width: 860px) {
+  .detalhe .dois, .detalhe .dois-inv { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .detalhe .porta-print { order: -1; }
+  .detalhe .dois > :not(.porta-print) { order: 0; }
+  .secao-print .porta-print:has(.tem-celular) { margin-inline: 0; }
+  .secao-print:has(.tem-celular) .legenda { text-align: left; }
+}
+@media (max-width: 860px) { .h-planos .nota, .secao .nota { text-align: left; } }
