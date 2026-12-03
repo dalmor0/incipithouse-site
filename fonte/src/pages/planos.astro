@@ -44,7 +44,7 @@ const sob = (e: Esteira) =>
           <p class="p-frase">{e.frase}</p>
           <div class="p-valor">
             <p class="p-preco">{e.preco === 0 ? 'Grátis' : reais(precoAgora(e))}</p>
-            <p class="p-sob">{sob(e)}</p>
+            <p class="p-sob">{e.preco === 0 ? <>Grátis no app, com o seu <span class="nq">e-mail</span></> : sob(e)}</p>
           </div>
           <a class:list={['bt', { 'bt-forte': !!e.lancamento }]} href={`/esteiras/${e.slug}`} aria-label={`Ver a esteira ${e.nome}`}>Ver a esteira</a>
         </li>
@@ -105,7 +105,7 @@ const sob = (e: Esteira) =>
         </details>
         <details>
           <summary>Comprei e não gostei. E agora?</summary>
-          <p>Escreve pra gente em até 7 dias da compra com o e-mail usado nela. O valor volta inteiro e a esteira sai do app. O passo a passo está em <a href="/reembolso">Reembolso</a>.</p>
+          <p>Escreve pra gente em até 7 dias da compra com o <span class="nq">e-mail</span> usado nela. O valor volta inteiro e a esteira sai do app. O passo a passo está em <a href="/reembolso">Reembolso</a>.</p>
         </details>
       </div>
     </div>

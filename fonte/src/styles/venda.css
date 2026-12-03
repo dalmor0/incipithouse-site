@@ -18,7 +18,7 @@
 .e-garantias { margin-top: 16px; font-size: 15px; color: var(--texto-2); }
 
 /* ===== o app de verdade no topo, com o cartão dos passos por cima (régua 1, Supercut) ===== */
-.demo { margin: 0; }
+.demo { margin: 0; width: 100%; max-width: 540px; justify-self: end; }
 .demo-palco { position: relative; }
 .demo-tela {
   position: relative; background: #111318; color: #e9edf4; border-radius: 0 0 14px 14px; overflow: hidden;
@@ -29,7 +29,7 @@
 .demo-barra { position: absolute; top: 0; left: 104px; right: 104px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .demo-app { white-space: nowrap; font: 500 13px/1.2 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: 0.06em; color: #b9c2d0; text-transform: uppercase; }
 .demo-chip { font: 600 13px/1.2 var(--sans); padding: 7px 10px; border-radius: 6px; background: #e3ecff; color: #1d3d8a; white-space: nowrap; }
-.demo-print { display: block; width: 100%; height: auto; aspect-ratio: 680 / 440; background: #1a1d24; }
+.demo-print { display: block; width: 100%; height: auto; aspect-ratio: 680 / 400; object-fit: cover; object-position: left top; background: #1a1d24; }
 .demo-video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #000; }
 .demo-cartao {
   position: relative; z-index: 1; left: -40px; margin-top: -48px; width: min(330px, 62%); padding: 20px 20px 14px;
@@ -198,7 +198,8 @@
   .p-grade { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   /* no celular o cartão fica curto: sem ícone, preço e condição numa linha só */
   .p-cartao, .p-cartao-linha { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 20px; }
-  .p-cartao .p-icone { display: none; }
+  .p-cartao .p-icone, .p-cartao-empresa .p-icone { display: block; width: auto; height: auto; margin: 0 0 2px; background: none; clip-path: none; }
+  .p-cartao .p-icone .icone-esteira { width: 24px; height: 24px; margin: 0; }
   .p-cartao .p-selo, .p-cartao-linha .p-selo { position: static; align-self: flex-start; margin-bottom: 4px; }
   .p-cartao .p-nome, .p-cartao-linha .p-nome { font-size: 21px; }
   .p-cartao .p-valor, .p-cartao-linha .p-valor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 6px 0 0; padding: 0; text-align: left; }
@@ -228,7 +229,7 @@
 
 /* celular: passos em linha, compra curta, ritmo dos preços (rodada 3 do Codex) */
 @media (max-width: 640px) {
-  .demo-print { aspect-ratio: 700 / 440; }
+  .demo-print { aspect-ratio: 740 / 268; }
   .e-passos { margin-top: 28px; }
   .e-passos li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 20px 0; }
   .e-passo-num { grid-column: 1; align-self: center; }

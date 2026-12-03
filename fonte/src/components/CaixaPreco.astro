@@ -35,7 +35,7 @@ const junto = gratis
       <div class="preco-acao"><BotaoComprar e={e} cheio /></div>
     </div>
     <dl class="preco-junto">
-      {junto.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      {junto.map(([k, v]) => (<div><dt>{k}</dt><dd set:html={(v ?? '').replace('e-mail', '<span class=\"nq\">e-mail</span>')} /></div>))}
     </dl>
   </div>
   <div class="aviso-ia">

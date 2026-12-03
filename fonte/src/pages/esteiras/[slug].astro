@@ -37,7 +37,7 @@ const jsonLd = [{
         <div class="e-preco-linha">
           <p class="e-preco">{gratis ? 'Grátis' : reais(precoAgora(e))}</p>
           <p class="e-preco-sob">
-            {gratis ? 'no Incipit Code, com o seu e-mail' : e.lancamento ? <>pros primeiros 100.<br />Depois, {reais(e.preco)}.</> : <>pago uma vez,<br />sem mensalidade</>}
+            {gratis ? <>no Incipit Code, com o seu <span class="nq">e-mail</span></> : e.lancamento ? <>pros primeiros 100.<br />Depois, {reais(e.preco)}.</> : <>pago uma vez,<br />sem mensalidade</>}
           </p>
         </div>
         <div class="e-acao">

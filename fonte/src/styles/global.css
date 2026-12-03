@@ -570,7 +570,7 @@ p, li { text-wrap: pretty; }
 /* ===== termos, privacidade e reembolso: título da seção à esquerda, texto à direita ===== */
 .prosa h2 { line-height: 1.15; text-wrap: balance; }
 @media (min-width: 1001px) {
-  .prosa-larga { max-width: none; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 720px); column-gap: 96px; justify-content: start; align-items: start; }
+  .prosa-larga { max-width: none; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 660px); column-gap: 96px; justify-content: start; align-items: start; }
   .prosa-larga > * { grid-column: 2; }
   .prosa-larga > h1, .prosa-larga > h1 + p { grid-column: 1 / -1; max-width: 680px; }
   .prosa-larga > h2 { grid-column: 1; position: sticky; top: 112px; margin-top: 56px; max-width: 20ch; }
