@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import { VENDA, CONTATO } from '../config';
 ---
-<Base title="Sua compra · Incipit House" description="Estado da sua compra da licença vitalícia." noindex>
+<Base title="Sua compra · Incipit House" description="Estado da sua compra de esteira." noindex>
   <section class="abre caixa">
     <div class="compra" data-compra aria-busy="true">
       {VENDA.ligada ? (
@@ -38,12 +38,12 @@ import { VENDA, CONTATO } from '../config';
           <div data-estado="recusado" hidden>
             <h1 class="titulo-topo">Pagamento <em>recusado.</em></h1>
             <p class="apoio">Nada foi cobrado. Dá pra tentar de novo com outro cartão ou com Pix.</p>
-            <a class="bt bt-forte" href="/planos#comprar">Tentar de novo</a>
+            <a class="bt bt-forte" href="/planos">Tentar de novo</a>
           </div>
           <div data-estado="vencido" hidden>
             <h1 class="titulo-topo">Essa compra <em>venceu.</em></h1>
             <p class="apoio">O pagamento não chegou em 30 minutos. Nada foi cobrado. É só abrir uma compra nova.</p>
-            <a class="bt bt-forte" href="/planos#comprar">Comprar de novo</a>
+            <a class="bt bt-forte" href="/planos">Comprar de novo</a>
           </div>
           <div data-estado="reembolsado" hidden>
             <h1 class="titulo-topo">Compra <em>devolvida.</em></h1>
@@ -64,8 +64,8 @@ import { VENDA, CONTATO } from '../config';
       ) : (
         <div>
           <h1 class="titulo-topo">A compra pelo site <em>ainda não abriu.</em></h1>
-          <p class="apoio">Por enquanto a licença vitalícia sai numa conversa com a gente.</p>
-          <a class="bt bt-forte" href="/planos#comprar">Ver como comprar</a>
+          <p class="apoio">Por enquanto cada esteira sai numa conversa com a gente, por e-mail.</p>
+          <a class="bt bt-forte" href="/planos">Ver as esteiras</a>
         </div>
       )}
     </div>

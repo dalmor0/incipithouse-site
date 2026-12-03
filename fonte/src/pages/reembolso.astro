@@ -1,0 +1,41 @@
+---
+// Garantia de 7 dias (03/12). Mesmo prazo do direito de arrependimento (CDC, art. 49).
+import Base from '../layouts/Base.astro';
+import { CONTATO } from '../config';
+---
+<Base title="Reembolso · Incipit House" description="Garantia de 7 dias nas esteiras da Incipit: não gostou, o dinheiro volta inteiro, sem precisar explicar.">
+  <section class="abre caixa">
+    <div class="prosa prosa-larga">
+      <h1 class="titulo-topo titulo-app">Reembolso</h1>
+      <p>Atualizado em 3 de dezembro de 2026.</p>
+
+      <h2>A garantia</h2>
+      <ul>
+        <li>Toda esteira paga tem garantia de 7 dias corridos, contados da compra ou da liberação da esteira no seu app, o que vier depois. Não gostou, o valor volta inteiro, sem você precisar explicar o motivo.</li>
+        <li>É o mesmo prazo do direito de arrependimento da compra pela internet, do artigo 49 do Código de Defesa do Consumidor.</li>
+      </ul>
+
+      <h2>Como pedir</h2>
+      <ol>
+        <li>Escreva pra <a href={`mailto:${CONTATO.email}?subject=${encodeURIComponent('Reembolso de esteira')}`}>{CONTATO.email}</a> com o e-mail usado na compra e o número que está no recibo do pagamento.</li>
+        <li>A gente confirma o pedido por e-mail em até 2 dias úteis.</li>
+      </ol>
+
+      <h2>Quando o dinheiro volta</h2>
+      <ul>
+        <li>Pix: o valor volta pra conta que pagou, pela própria plataforma de pagamento.</li>
+        <li>Cartão: o estorno sai pelo mesmo cartão e aparece na fatura conforme o prazo do banco, que pode levar até duas faturas no parcelado.</li>
+      </ul>
+
+      <h2>O que acontece com a esteira</h2>
+      <ul>
+        <li>Com o reembolso, ou com a compra contestada no cartão, a licença daquela esteira é desligada e ela sai do Incipit Code.</li>
+        <li>O app continua grátis e nada seu é apagado: os arquivos que a esteira já entregou ficam com você.</li>
+        <li>Na edição de vídeo, a vaga do preço de lançamento volta pra fila dos primeiros 100.</li>
+      </ul>
+
+      <h2>Depois dos 7 dias</h2>
+      <p>Passado o prazo, a garantia de arrependimento acaba. Se a esteira não funcionar como a página dela descreve, escreva pra gente do mesmo jeito: defeito segue as regras do Código de Defesa do Consumidor, que dão a você o conserto, a troca ou o dinheiro de volta.</p>
+    </div>
+  </section>
+</Base>

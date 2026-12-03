@@ -50,8 +50,8 @@ export const VENDA: { ligada: boolean; api: string } = {
   api: (import.meta.env.PUBLIC_LICENCA_API as string | undefined) || 'https://incipit-licenca.incipithouse.workers.dev',
 };
 
-// Quem vende (vai nos termos de compra). O Gustavo preenche antes de ligar a venda: com VENDA.ligada e algum
-// campo null, o build para (src/pages/termos.astro), pra nunca vender sem razão social e CNPJ na página.
+// Quem vende (vai nos termos). Aparece quando a venda abre (VENDA.ligada ou alguma esteira com link em src/esteiras.ts);
+// aí, com algum campo null, o build para (src/pages/termos.astro), pra nunca vender sem razão social e CNPJ na página.
 export const EMPRESA: { razao: string | null; cnpj: string | null; cidade: string | null } = {
   razao: '49.803.327 GUSTAVO JANNUZI DAL MORO', // cartão CNPJ (Drive, CNPJ.pdf), 17/11
   cnpj: '49.803.327/0001-90',

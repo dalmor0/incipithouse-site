@@ -3,7 +3,7 @@
 // celular (opcional, protótipo animado): no telefone entra o print da versão de celular do app, inteiro e legível.
 // cedo (protótipo): baixa junto com a página (prioridade baixa) em vez de esperar chegar perto da tela.
 import { srcset } from '../apps';
-interface Props { print: string; alt: string; w?: number; h?: number; legenda?: string; prioridade?: boolean; celular?: { src: string; w: number; h: number }; cedo?: boolean }
+interface Props { print: string; alt: string; w?: number; h?: number; legenda?: string; prioridade?: boolean; celular?: { src: string; w: number; h: number } | undefined; cedo?: boolean }
 const { print, alt, w = 1280, h = 800, legenda, prioridade = false, celular, cedo = false } = Astro.props;
 const carga = prioridade || cedo ? 'eager' : 'lazy';
 const avifCel = celular ? celular.src.replace(/-\d+\.webp$/, `-${celular.w}.avif`) : '';

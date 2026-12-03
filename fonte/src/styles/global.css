@@ -330,6 +330,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .rodape .caixa { grid-template-columns: minmax(0, 1fr); }
   .rodape nav { justify-content: flex-start; }
 }
+@media (max-width: 600px) {
+  .rodape nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+}
 
 /* entrada das seções ao rolar: só com JS, e só o que está abaixo da tela (sem JS tudo aparece) */
 .entra { transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
@@ -555,3 +558,19 @@ p, li { text-wrap: pretty; }
   .secao-print:has(.tem-celular) .legenda { text-align: left; }
 }
 @media (max-width: 860px) { .h-planos .nota, .secao .nota { text-align: left; } }
+
+/* lista numerada nos textos legais (Reembolso, 03/12) */
+.prosa ol { counter-reset: n; }
+.prosa ol li { position: relative; padding-left: 32px; counter-increment: n; }
+.prosa ol li::before { content: counter(n) '.'; position: absolute; left: 0; top: 0; font-weight: 600; color: var(--destaque); }
+
+/* ===== termos, privacidade e reembolso: título da seção à esquerda, texto à direita ===== */
+.prosa h2 { line-height: 1.15; text-wrap: balance; }
+@media (min-width: 1001px) {
+  .prosa-larga { max-width: none; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 720px); column-gap: 96px; justify-content: start; align-items: start; }
+  .prosa-larga > * { grid-column: 2; }
+  .prosa-larga > h1, .prosa-larga > h1 + p { grid-column: 1 / -1; max-width: 72ch; }
+  .prosa-larga > h2 { grid-column: 1; position: sticky; top: 112px; margin-top: 56px; max-width: 14ch; }
+  .prosa-larga > h2 + * { margin-top: 60px; }
+  .prosa-larga > h2 + ul > li:first-child, .prosa-larga > h2 + ol > li:first-child { margin-top: 0; }
+}

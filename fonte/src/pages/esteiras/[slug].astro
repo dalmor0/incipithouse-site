@@ -1,0 +1,109 @@
+---
+// Página de venda de uma esteira (03/12). Régua: topo de produto com o app no primeiro quadro (Supercut), um bloco
+// por recurso (Notion /dev) e a caixa de preço com um botão por plano (Sublime).
+import Base from '../../layouts/Base.astro';
+import DemoEsteira from '../../components/DemoEsteira.astro';
+import CaixaPreco from '../../components/CaixaPreco.astro';
+import BotaoComprar from '../../components/BotaoComprar.astro';
+import IconeEsteira from '../../components/IconeEsteira.astro';
+import CenaFinal from '../../components/CenaFinal.astro';
+import { ESTEIRAS, reais, precoAgora, type Esteira } from '../../esteiras';
+import { SITE } from '../../config';
+import '../../styles/venda.css';
+
+export function getStaticPaths() {
+  return ESTEIRAS.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+interface Props { e: Esteira }
+const { e } = Astro.props;
+const gratis = e.preco === 0;
+const outras = ESTEIRAS.filter((o) => o.id !== e.id);
+const precoTexto = gratis ? 'grátis' : reais(precoAgora(e));
+const descricao = `${e.frase} Esteira do Incipit Code, ${gratis ? 'grátis' : `${precoTexto}, pago uma vez, com 1 ano de atualização e 7 dias de garantia`}.`;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Product', name: e.nome, description: e.frase,
+  brand: { '@type': 'Brand', name: SITE.nome },
+  offers: { '@type': 'Offer', price: String(precoAgora(e) / 100), priceCurrency: 'BRL', url: `https://${SITE.dominio}/esteiras/${e.slug}` },
+}];
+---
+<Base title={`${e.nome} · Incipit House`} description={descricao} jsonLd={jsonLd}>
+  <section class="caixa e-topo">
+    <div class="e-topo-grade">
+      <div class="e-topo-texto">
+        <p class="etiqueta e-etiqueta"><IconeEsteira nome={e.icone} />Esteira do Incipit Code</p>
+        <h1 class="e-titulo">{e.nome}</h1>
+        <p class="e-frase">{e.frase}</p>
+        <p class="e-quem">{e.paraQuem}.</p>
+        <div class="e-preco-linha">
+          <p class="e-preco">{gratis ? 'Grátis' : reais(precoAgora(e))}</p>
+          <p class="e-preco-sob">
+            {gratis ? 'no Incipit Code, com o seu e-mail' : e.lancamento ? <>pros primeiros 100.<br />Depois, {reais(e.preco)}.</> : <>pago uma vez,<br />sem mensalidade</>}
+          </p>
+        </div>
+        <div class="e-acao">
+          <BotaoComprar e={e} meta={false} />
+          <a class="bt" href="#como-trabalha">Ver os passos</a>
+        </div>
+        <p class="e-garantias">{gratis ? 'Sem cartão · Windows 10 e 11' : '1 ano de atualização · 7 dias de garantia · até 12x'}</p>
+      </div>
+      <DemoEsteira e={e} />
+    </div>
+  </section>
+
+  <section class="secao caixa" aria-labelledby="t-recebe">
+    <div class="dois">
+      <h2 class="titulo-secao" id="t-recebe">O que você <em>recebe.</em></h2>
+      <ul class="itens rota e-recebe">
+        {e.recebe.map((r) => <li class="parada">{r}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao caixa" id="como-trabalha" aria-labelledby="t-passos">
+    <h2 class="titulo-secao" id="t-passos">Como ela <em>trabalha.</em></h2>
+    <p class="texto-secao">Cada passo é feito por um ajudante no seu Incipit Code. Nos passos de crítica, quem lê não viu a conversa que gerou o trabalho, e nada sai sem o seu ok.</p>
+    <ol class="e-passos">
+      {e.passos.map((p, i) => (
+        <li>
+          <span class="e-passo-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="e-passo-nome">{p.nome}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="secao caixa" aria-labelledby="t-precisa">
+    <div class="dois">
+      <h2 class="titulo-secao" id="t-precisa">O que você <em>precisa.</em></h2>
+      <div>
+        <dl class="req">
+          <div><dt>Computador</dt><dd>Windows 10 ou 11, com o Incipit Code instalado (grátis)</dd></div>
+          <div><dt>Conta do Claude</dt><dd>A sua, contratada direto com a Anthropic. O preço está logo abaixo, na caixa de preço</dd></div>
+          {e.precisa.map((p, i) => (<div><dt>{i === 0 ? 'Pra começar' : 'Também'}</dt><dd>{p}</dd></div>))}
+        </dl>
+        {e.aviso && <p class="nota e-aviso">{e.aviso}</p>}
+      </div>
+    </div>
+  </section>
+
+  <CaixaPreco e={e} />
+
+  <section class="secao caixa" aria-labelledby="t-outras">
+    <h2 class="titulo-secao" id="t-outras">Outras <em>esteiras.</em></h2>
+    <ul class="e-outras">
+      {outras.map((o) => (
+        <li>
+          <a href={`/esteiras/${o.slug}`}>
+            <IconeEsteira nome={o.icone} />
+            <span class="e-outra-nome">{o.curto}</span>
+            <span class="e-outra-preco">{o.preco === 0 ? 'Grátis' : reais(precoAgora(o))}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="nota"><a href="/planos">Todas as esteiras e os preços</a></p>
+  </section>
+
+  <CenaFinal pintura="06-maquina"><Fragment slot="titulo">Comece pelo <em>app grátis.</em></Fragment>Baixe o Instalador, instale o Incipit Code e entre com a sua conta do Claude. A esteira entra nele quando você quiser.</CenaFinal>
+</Base>

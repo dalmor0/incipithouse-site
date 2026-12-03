@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import PortaI from '../components/PortaI.astro';
-import { SITE, linkBaixar, VENDA } from '../config';
+import { SITE, linkBaixar, VENDA, EMPRESA } from '../config';
 
 interface Props {
   title: string;
@@ -18,10 +18,10 @@ const ogImage = new URL(og, Astro.site).toString();
 const ano = new Date().getFullYear();
 // a página de planos e a de compra conversam com o servidor de licença: só ele entra no connect-src
 const connect = VENDA.ligada ? `'self' ${new URL(VENDA.api).origin}` : "'self'";
-const csp = `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src ${connect}; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'`;
+const csp = `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src ${connect}; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests`;
 const menu = [
   { href: '/#apps', nome: 'Apps', ativo: ['/hub', '/code', '/play'].includes(caminho) },
-  { href: '/planos', nome: 'Planos', ativo: caminho === '/planos' },
+  { href: '/planos', nome: 'Esteiras e preços', ativo: caminho === '/planos' || caminho.startsWith('/esteiras/') },
   { href: '/empresas', nome: 'Para empresas', ativo: caminho === '/empresas' },
 ];
 ---
@@ -86,12 +86,13 @@ const menu = [
           <a href="/hub">Hub</a>
           <a href="/code">Code</a>
           <a href="/play">Play</a>
-          <a href="/planos">Planos</a>
+          <a href="/planos">Esteiras e preços</a>
           <a href="/empresas">Para empresas</a>
           <a href="/privacidade">Privacidade</a>
           <a href="/termos">Termos</a>
+          <a href="/reembolso">Reembolso</a>
         </nav>
-        <p class="letra">© {ano} Incipit House · {SITE.slogan}</p>
+        <p class="letra">© {ano} Incipit House · {SITE.slogan}{EMPRESA.cnpj && <> · CNPJ {EMPRESA.cnpj}</>}</p>
       </div>
     </footer>
   </body>
