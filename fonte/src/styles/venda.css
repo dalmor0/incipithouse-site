@@ -225,3 +225,22 @@
 
 @media (max-width: 360px) { .e-outras a { min-height: 72px; } }
 .nq { white-space: nowrap; }
+
+/* celular: passos em linha, compra curta, ritmo dos preços (rodada 3 do Codex) */
+@media (max-width: 640px) {
+  .demo-print { aspect-ratio: 700 / 440; }
+  .e-passos { margin-top: 28px; }
+  .e-passos li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 20px 0; }
+  .e-passo-num { grid-row: 1 / span 2; padding-top: 6px; }
+  .e-passo-nome { margin-top: 0; font-size: 21px; }
+  .e-passos p { margin-top: 8px; font-size: 16px; }
+  .preco-junto > div { padding: 14px 0; }
+  .preco-junto dt { font-size: 17px; }
+  .preco-junto dd { font-size: 15px; margin-top: 4px; }
+  .aviso-ia { font-size: 15px; }
+  .p-topo { padding-top: 24px; }
+  .p-apps { margin-top: 32px; }
+  .p-esteiras { padding-top: 64px; }
+  .p-grade { margin-top: 24px; }
+  .p-junto { margin-top: 40px; }
+}
