@@ -231,7 +231,9 @@
   .demo-print { aspect-ratio: 700 / 440; }
   .e-passos { margin-top: 28px; }
   .e-passos li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 20px 0; }
-  .e-passo-num { grid-row: 1 / span 2; padding-top: 6px; }
+  .e-passo-num { grid-column: 1; align-self: center; }
+  .e-passos li > h3, .e-passos li > p { grid-column: 2; }
+  .e-passo-nome { align-self: center; }
   .e-passo-nome { margin-top: 0; font-size: 21px; }
   .e-passos p { margin-top: 8px; font-size: 16px; }
   .preco-junto > div { padding: 14px 0; }
