@@ -19,7 +19,7 @@
 
 /* ===== o app de verdade no topo, com o cartão dos passos por cima (régua 1, Supercut) ===== */
 .demo { margin: 0; }
-.demo-palco { position: relative; padding-bottom: 168px; }
+.demo-palco { position: relative; }
 .demo-tela {
   position: relative; background: #111318; color: #e9edf4; border-radius: 0 0 14px 14px; overflow: hidden;
   /* batente de porta em degraus de altura fixa: a barra de cima nunca entra no recorte */
@@ -32,7 +32,7 @@
 .demo-print { display: block; width: 100%; height: auto; aspect-ratio: 680 / 440; background: #1a1d24; }
 .demo-video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #000; }
 .demo-cartao {
-  position: absolute; left: -40px; bottom: 0; width: min(330px, 62%); padding: 20px 20px 14px;
+  position: relative; z-index: 1; left: -40px; margin-top: -48px; width: min(330px, 62%); padding: 20px 20px 14px;
   background: #fff; border: 1px solid var(--fio-forte); border-radius: 12px; box-shadow: 0 18px 40px -18px rgb(17 19 24 / 0.35);
 }
 .demo-cartao-topo { font: 600 13px/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--destaque); padding-bottom: 12px; border-bottom: 1px solid var(--fio); }
