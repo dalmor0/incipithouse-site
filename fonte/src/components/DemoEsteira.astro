@@ -1,7 +1,6 @@
 ---
 // Topo da página de cada esteira: o Incipit Code de verdade (print do app) e, por cima, o cartão com os passos
 // da esteira. Quando a gravação da esteira rodando existir, ela entra no lugar do print (prop video).
-import { srcset } from '../apps';
 import type { Esteira } from '../esteiras';
 interface Props { e: Esteira; video?: string | null }
 const { e, video = null } = Astro.props;
@@ -16,9 +15,9 @@ const { e, video = null } = Astro.props;
       {video ? (
         <video class="demo-video" src={video} controls preload="none" playsinline></video>
       ) : (
-        <img class="demo-print" src="/img/code-paineis-1280.webp" srcset={srcset('code-paineis', 640, 1280)}
-          sizes="(max-width: 1000px) 100vw, 700px" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async"
-          alt="O Incipit Code com quatro ajudantes trabalhando lado a lado, cada um no seu painel" />
+        <img class="demo-print" src="/img/code-esteira-1360.webp" srcset="/img/code-esteira-680.webp 680w, /img/code-esteira-1360.webp 1360w"
+          sizes="(max-width: 1000px) 100vw, 700px" width="1360" height="880" loading="eager" fetchpriority="high" decoding="async"
+          alt="Um ajudante do Incipit Code trabalhando: lê os arquivos, lista o que vence hoje e salva o resumo" />
       )}
     </div>
     {!video && (
