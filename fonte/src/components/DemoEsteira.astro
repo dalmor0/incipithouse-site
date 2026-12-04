@@ -1,0 +1,40 @@
+---
+// Topo da página de cada esteira: o Incipit Code de verdade (print do app) e, por cima, o cartão com os passos
+// da esteira. Quando a gravação da esteira rodando existir, ela entra no lugar do print (prop video).
+import type { Esteira } from '../esteiras';
+interface Props { e: Esteira; video?: string | null }
+const { e, video = null } = Astro.props;
+---
+<figure class="demo" id="demonstracao">
+  <div class="demo-palco">
+    <div class="demo-tela">
+      <div class="demo-barra">
+        <span class="demo-app">Incipit Code</span>
+        {!video && <span class="demo-chip">Gravação em breve</span>}
+      </div>
+      {video ? (
+        <video class="demo-video" src={video} controls preload="none" playsinline></video>
+      ) : (
+        <picture>
+        <source media="(max-width: 640px)" srcset="/img/code-esteira-cel-700.webp" width="740" height="268" />
+        <img class="demo-print" src="/img/code-esteira-1360.webp" srcset="/img/code-esteira-680.webp 680w, /img/code-esteira-1360.webp 1360w"
+          sizes="(max-width: 1000px) 100vw, 700px" width="1360" height="880" loading="eager" fetchpriority="high" decoding="async"
+          alt="Um ajudante do Incipit Code trabalhando: lê os arquivos, lista o que vence hoje e salva o resumo" />
+        </picture>
+      )}
+    </div>
+    {!video && (
+      <div class="demo-cartao">
+        <p class="demo-cartao-topo">Os {e.passos.length} passos</p>
+        <ol class="demo-lista" aria-label={`Os passos da esteira ${e.nome}`}>
+          {e.passos.map((p, i) => (
+            <li class:list={{ 'demo-dono': i === e.passos.length - 1 }}>
+              <span class="demo-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{p.nome}
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+  </div>
+  <figcaption class="legenda">{video ? `A esteira ${e.curto.toLowerCase()} rodando no Incipit Code.` : 'A gravação desta esteira no Incipit Code entra aqui.'}</figcaption>
+</figure>

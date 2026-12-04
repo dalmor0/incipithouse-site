@@ -1,45 +1,53 @@
 ---
+// Privacidade (03/12): o site sem cadastro, o e-mail da primeira abertura do app e o que a licença de esteira guarda.
+// O texto do e-mail da primeira abertura tem que bater com a tela do app.
 import Base from '../layouts/Base.astro';
-import { VENDA } from '../config';
+import { CONTATO } from '../config';
 ---
-<Base title="Privacidade · Incipit House" description="O site da Incipit House não tem cadastro, formulário, cookie nem medidor de visita. Veja o que acontece com os seus dados aqui e nos apps.">
+<Base title="Privacidade · Incipit House" description="O que a Incipit guarda de você: nada no site, o e-mail da primeira abertura do app e o mínimo pra licença da esteira funcionar.">
   <section class="abre caixa">
-    <div class="prosa">
+    <div class="prosa prosa-larga">
       <h1 class="titulo-topo titulo-app">Privacidade</h1>
-      <p>Atualizado em 17 de novembro de 2026.</p>
+      <p>Atualizado em 3 de dezembro de 2026. Este texto segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
 
       <h2>Neste site</h2>
       <ul>
         <li>Não tem cadastro, cookie, pixel de anúncio nem medidor de visita.</li>
-        <li>O botão "Mandar e-mail", em Planos e em Para empresas, abre o seu e-mail com a mensagem pronta. A mensagem só sai se você mandar, e vai direto pra gente, sem passar pelo site.</li>
-        <li>A empresa que hospeda o site guarda, como toda hospedagem, o registro técnico dos acessos (endereço de IP, página e horário) por pouco tempo, pra proteger o site contra ataque. A gente não usa esse registro pra mais nada.</li>
-        <li>Fontes e imagens saem do próprio site. Nenhum pedido vai pra empresa de fora quando você abre uma página.</li>
+        <li>Os botões "Mandar <span class="nq">e-mail</span>" e "Quero comprar" abrem o seu <span class="nq">e-mail</span> com a mensagem pronta. A mensagem só sai se você mandar, e vai direto pra gente, sem passar pelo site.</li>
+        <li>O site fica no GitHub Pages e o arquivo do Instalador sai do GitHub, nos Estados Unidos. Como toda hospedagem, o GitHub guarda o registro técnico dos acessos (endereço de IP, página e horário) pra proteger o site contra ataque. A gente não usa esse registro pra nada.</li>
+        <li>O <span class="nq">e-mail</span> que você manda pelos botões fica na nossa caixa de <span class="nq">e-mail</span> enquanto o assunto estiver aberto, e é apagado quando você pedir.</li>
+        <li>Fontes e imagens saem do próprio site. Fora a hospedagem, nenhum pedido vai pra outra empresa quando você abre uma página.</li>
+      </ul>
+
+      <h2>O <span class="nq">e-mail</span> da primeira abertura</h2>
+      <ul>
+        <li>Na primeira vez que você abre o Incipit Code ou o Incipit Hub, o app pede o seu <span class="nq">e-mail</span>, com uma caixa de aceite que vem desmarcada.</li>
+        <li>Guardamos só o <span class="nq">e-mail</span>, a data, a versão do app e a sua escolha na caixa. O <span class="nq">e-mail</span> libera a esteira grátis e serve pra avisar de versão nova e de problema de segurança (base legal: a execução do contrato de uso, LGPD, art. 7º, V).</li>
+        <li>Aviso de esteira nova só chega se você marcar a caixa, que vem desmarcada (base legal: o seu consentimento, LGPD, art. 7º, I). Dá pra desmarcar quando quiser.</li>
+        <li>O <span class="nq">e-mail</span> não é vendido. Ele fica no nosso servidor de licença, na Cloudflare (fora do Brasil), e só passa pelo serviço que entrega os nossos <span class="nq">e-mails</span>. Todo aviso de novidade tem um link pra sair da lista; pra apagar o endereço de vez, junto com a esteira grátis, é só pedir.</li>
+        <li>Sem internet, o app abre igual e pede de novo depois.</li>
       </ul>
 
       <h2>Nos apps</h2>
       <ul>
         <li>O Incipit Hub, o Incipit Code e o Incipit Play guardam o que você faz no seu computador. A Incipit não vê nada disso.</li>
         <li>O Instalador consulta a nossa lista de versões pra saber se tem atualização. Essa lista é assinada pela Incipit, e cada pacote só é instalado se o tamanho e o código de conferência (SHA-256) baterem com ela.</li>
-        <li>No Incipit Code, o que você pede aos ajudantes vai pra sua conta do Claude, contratada direto com a Anthropic, sob as regras dela.</li>
+        <li>No Incipit Code, o que você pede aos ajudantes e às esteiras vai pra sua conta do Claude, contratada direto com a Anthropic, sob as regras dela. A Incipit não recebe esse conteúdo.</li>
         <li>No Incipit Play, o login do Xbox e do PlayStation acontece nas páginas da Microsoft e da Sony.</li>
       </ul>
 
-      {VENDA.ligada && (
-        <>
-          <h2>Na compra da licença</h2>
-          <ul>
-            <li>O pagamento acontece no Mercado Pago. O número do cartão e os dados do Pix ficam com eles; a Incipit não vê nem guarda.</li>
-            <li>Do Mercado Pago a gente recebe o e-mail de quem pagou, o valor e o número da compra. O e-mail serve só pra licença (ativar com ele) e pro recibo, e nunca pra propaganda.</li>
-            <li>O e-mail não fica guardado em texto: o servidor de licença guarda só uma impressão cifrada dele, que serve pra conferir quando você digita o e-mail no app e não dá pra transformar de volta no endereço.</li>
-            <li>Pra ativar, o app manda um código que identifica o computador (gerado a partir do número do Windows ou do Mac, sem nome de usuário nem arquivo) e o nome do computador, que aparece na lista de computadores da licença.</li>
-            <li>A página de compra aprovada lê o estado da compra no servidor de licença da Incipit. Nada mais é mandado pra lá.</li>
-          </ul>
-        </>
-      )}
+      <h2>Na compra de uma esteira</h2>
+      <ul>
+        <li>O pagamento acontece na plataforma de pagamento (Kiwify ou Mercado Pago). O número do cartão e os dados do Pix ficam com ela; a Incipit não vê nem guarda.</li>
+        <li>Da plataforma a gente recebe os dados que você informa no pagamento (nome, <span class="nq">e-mail</span>, CPF e telefone), a esteira comprada, o valor, a data e o número da compra. Isso serve pra licença, pro recibo, pra nota fiscal e pra garantia de 7 dias.</li>
+        <li>O servidor de licença guarda: uma impressão cifrada do <span class="nq">e-mail</span> (que confere o <span class="nq">e-mail</span> digitado no app e é feita pra não deixar ler o endereço de volta), a esteira, a data da compra (que conta o 1 ano de atualização) e o estado da compra.</li>
+        <li>Pra ativar, o app manda um código que identifica o computador (gerado a partir do número do Windows, sem nome de usuário nem arquivo) e o nome do computador, que aparece na sua lista de computadores da licença.</li>
+        <li>Base legal: a execução do contrato de compra (LGPD, art. 7º, V). Dado de compra fica guardado pelo prazo que a lei fiscal pede.</li>
+      </ul>
 
       <h2>Seus direitos</h2>
-      <p>Pela LGPD você pode perguntar quais dados seus a gente tem, pedir correção e pedir que sejam apagados. Como este site não guarda dado seu, a resposta quase sempre vai ser "nenhum", e a gente responde do mesmo jeito.</p>
-      <p>Pra esses pedidos, escreva pra <a href="mailto:contato@incipithouse.com.br">contato@incipithouse.com.br</a>.</p>
+      <p>Pela LGPD você pode perguntar quais dados seus a gente tem, pedir cópia, correção e que sejam apagados, e tirar o consentimento do <span class="nq">e-mail</span> a qualquer hora. A gente responde em até 15 dias.</p>
+      <p>Pra esses pedidos, escreva pra <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>. O responsável pelos dados é quem vende as esteiras, identificado nos <a href="/termos">Termos de uso</a>.</p>
     </div>
   </section>
 </Base>

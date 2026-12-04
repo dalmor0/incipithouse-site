@@ -39,18 +39,18 @@ const SEUS = [
   { nome: 'Incipit Play', linha: 'O seu PS4 ou PS5 no computador.', bt: 'Instalar', on: true, icone: 'play' },
 ];
 const PLANOS = [
-  { id: 'gratis', nome: 'Grátis', preco: 'R$ 0', quem: 'Pra quem quer começar hoje',
-    texto: 'Sem tirar o cartão. Vem o Play inteiro e o Code com quantos ajudantes você quiser. No horário, dá pra marcar até 2 tarefas. O Hub entra aqui quando sair.',
+  { id: 'gratis', nome: 'Os apps', preco: 'R$ 0', quem: 'Pra quem quer começar hoje',
+    texto: 'Sem tirar o cartão. Vem o Play inteiro, o Code com quantos ajudantes você quiser e a esteira de roteiro de vídeo curto. O Hub entra aqui quando sair.',
     bt: 'Baixar grátis', href: linkBaixar() },
-  { id: 'vitalicio', nome: 'Vitalício', preco: 'R$ 497', sob: 'pago uma vez', quem: 'Pra quem já vive no Code', destaque: true,
-    texto: 'E quer deixar o trabalho rodando sozinho. As tarefas no horário ficam sem limite e a licença vale em até 3 computadores seus, com as atualizações da versão 1 inteira.',
-    extra: 'Por enquanto a compra é por e-mail com a gente.', bt: 'Quero o vitalício', href: '/planos#comprar' },
+  { id: 'esteiras', nome: 'As esteiras', preco: 'R$ 97 a 397', sob: 'cada uma, paga uma vez', quem: 'Pra quem quer o trabalho inteiro pronto', destaque: true,
+    texto: 'Edição de vídeo, roteiro de VSL, estudo de mercado, site, logo e contrato. Cada esteira faz o trabalho do pedido à entrega, com 1 ano de atualização e 7 dias de garantia.',
+    bt: 'Ver as esteiras', href: '/planos' },
   { id: 'enterprise', nome: 'Enterprise', preco: 'Por contrato', quem: 'Pra empresa com o time inteiro',
     texto: 'A gente instala junto e dá suporte com prazo. O que cada pessoa pede aos ajudantes fica guardado nos computadores da empresa, e o preço sai num contrato depois de uma conversa.',
     bt: 'Falar com a gente', href: '/empresas' },
 ];
-// promoção (Gustavo, 01/12): vale pros primeiros 100, sem data e sem contador (nem prometer que acaba em 100)
-const SELO = 'Pros primeiros 100. Depois, R$ 697.';
+// promoção (Gustavo, 01/12 e 03/12): a edição de vídeo, pros primeiros 100, sem data e sem contador
+const SELO = 'Edição de vídeo a R$ 397 pros primeiros 100. Depois, R$ 497.';
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Incipit House', url: 'https://incipithouse.com.br', slogan: SITE.slogan },
@@ -175,8 +175,8 @@ const ICONE: Record<string, string> = {
 
   <section class="h-planos caixa" aria-labelledby="t-planos">
     <div class="h-planos-cabeca">
-      <h2 class="h-secao" id="t-planos">Comece grátis e pague uma vez só se quiser mais.</h2>
-      <p class="h-apoio">Sem mensalidade.</p>
+      <h2 class="h-secao" id="t-planos">Os apps são grátis. Você paga pela esteira.</h2>
+      <p class="h-apoio">Uma vez, sem mensalidade.</p>
     </div>
     <ul class="cartoes">
       {PLANOS.map((p) => (
@@ -191,7 +191,6 @@ const ICONE: Record<string, string> = {
           <p class="cartao-preco">{p.preco}{p.sob && <span class="cartao-sob">{p.sob}</span>}</p>
           <p class="cartao-quem">{p.quem}</p>
           <p class="cartao-texto">{p.texto}</p>
-          {p.extra && <p class="cartao-extra">{p.extra}</p>}
           <a class:list={['bt', 'cartao-bt', { 'bt-forte': p.destaque }]} href={p.href}>{p.bt}</a>
         </li>
       ))}

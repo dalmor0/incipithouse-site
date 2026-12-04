@@ -1,102 +1,91 @@
 ---
+// Preços (04/12, decisão do Gustavo sobre o desenho de 03/12: título só "Preços", pequeno, como o Sublime, com o
+// peso nos cartões). Cada cartão tem nome, uma linha, preço e botão. "Pago uma vez" aparece só no topo; os três
+// apps grátis viram uma linha; o que vinha nas 4 colunas do rodapé foi pras perguntas.
 import Base from '../layouts/Base.astro';
-import BotaoBaixar from '../components/BotaoBaixar.astro';
 import CenaFinal from '../components/CenaFinal.astro';
-import { srcset } from '../apps';
-import Contato from '../components/Contato.astro';
-import { VENDA } from '../config';
+import IconeEsteira from '../components/IconeEsteira.astro';
+import { ESTEIRAS, reais, precoAgora, CLAUDE } from '../esteiras';
+import '../styles/venda.css';
+
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Esteiras do Incipit Code',
+  itemListElement: ESTEIRAS.map((e, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'Product', name: e.nome, offers: { '@type': 'Offer', price: String(precoAgora(e) / 100), priceCurrency: 'BRL' } },
+  })),
+}];
 ---
-<Base title="Planos · Incipit House" description="O grátis é completo de verdade. O Vitalício do Incipit Code custa R$ 497 pros primeiros 100 e R$ 697 depois, pago uma vez. Sem assinatura.">
-  <section class="abre caixa">
-    <div class="abre-grade">
-      <div class="abre-texto">
-        <h1 class="titulo-topo">O grátis é <em>completo.</em></h1>
-        <p class="apoio">Quem quiser mais paga uma vez e fica com a licença. Sem assinatura.</p>
-      </div>
-      <div class="abre-acao"><BotaoBaixar /></div>
-      <div class="abre-imagem batente">
-        <img src="/img/04-frentes-1600.webp" srcset={srcset('04-frentes', 800, 1600)} sizes="(max-width: 860px) 100vw, 58vw"
-          width="1600" height="900" alt="" fetchpriority="high" decoding="async" />
+<Base title="Preços · Incipit House" description="Preço de cada esteira do Incipit Code, paga uma vez, de R$ 97 a R$ 397, com 1 ano de atualização e 7 dias de garantia. Os apps são grátis." jsonLd={jsonLd}>
+  <section class="caixa p-topo" id="esteiras" aria-labelledby="t-precos">
+    <h1 class="p-titulo" id="t-precos">Preços</h1>
+    <p class="p-sub">Pago uma vez, com 1 ano de atualização.</p>
+
+    <ul class="p-grade">
+      {ESTEIRAS.map((e) => (
+        <li class:list={['p-cartao', { 'p-cartao-destaque p-cartao-linha': !!e.lancamento }]}>
+          <span class="p-icone"><IconeEsteira nome={e.icone} /></span>
+          {e.lancamento && <span class="p-selo">Primeiros 100</span>}
+          <h2 class="p-nome">{e.nome}</h2>
+          <p class="p-frase">{e.linha}</p>
+          <div class="p-valor">
+            <p class="p-preco">{e.preco === 0 ? 'Grátis' : reais(precoAgora(e))}</p>
+            {e.lancamento && <p class="p-sob">Depois, {reais(e.preco)}</p>}
+          </div>
+          <a class:list={['bt', { 'bt-forte': !!e.lancamento }]} href={`/esteiras/${e.slug}`} aria-label={`Ver a esteira ${e.nome}`}>Ver a esteira</a>
+        </li>
+      ))}
+      <li class="p-cartao p-cartao-linha p-cartao-empresa" id="enterprise">
+        <span class="p-icone"><IconeEsteira nome="predio" /></span>
+        <h2 class="p-nome">Enterprise</h2>
+        <p class="p-frase">Pro time inteiro da empresa.</p>
+        <div class="p-valor"><p class="p-preco">Contrato</p></div>
+        <a class="bt" href="/empresas">Para empresas</a>
+      </li>
+    </ul>
+
+    <p class="p-apps">Os apps <a href="/code">Incipit Code</a>, <a href="/play">Incipit Play</a> e <a href="/hub">Incipit Hub</a> (em breve) custam <strong>R$ 0</strong>. O Claude, que roda as esteiras, você paga à Anthropic.</p>
+  </section>
+
+  <section class="secao caixa" aria-labelledby="t-perguntas">
+    <div class="dois">
+      <h2 class="titulo-secao" id="t-perguntas">Perguntas <em>de antes.</em></h2>
+      <div class="perguntas">
+        <details>
+          <summary>Tem mensalidade?</summary>
+          <p>Da Incipit, não: a esteira é paga uma vez. A conta do Claude, que faz o trabalho, é sua e você paga direto à Anthropic.</p>
+        </details>
+        <details>
+          <summary>Quanto custa o Claude?</summary>
+          <p>O Pro sai por {CLAUDE.pro} por mês, ou {CLAUDE.proAnual} no anual. Quem usa muito pode precisar do Max, a partir de {CLAUDE.max}. Preços da Anthropic em dólar, sem imposto, em {CLAUDE.lidoEm}.</p>
+        </details>
+        <details>
+          <summary>O que acontece depois de 1 ano?</summary>
+          <p>Param de chegar as versões novas. A esteira segue funcionando na última que você recebeu.</p>
+        </details>
+        <details>
+          <summary>Comprei e não gostei. E agora?</summary>
+          <p>Escreve pra gente em até 7 dias com o <span class="nq">e-mail</span> da compra e o dinheiro volta inteiro. Detalhes em <a href="/reembolso">Reembolso</a>.</p>
+        </details>
+        <details>
+          <summary>Dá pra parcelar?</summary>
+          <p>Dá, em até 12x no cartão, ou à vista no Pix. A parcela, os juros e o total aparecem antes de você confirmar.</p>
+        </details>
+        <details>
+          <summary>Por que o app é de graça?</summary>
+          <p>Pra você testar com o roteiro de vídeo curto, que também é grátis, antes de comprar qualquer esteira.</p>
+        </details>
+        <details>
+          <summary>Funciona no Mac ou no celular?</summary>
+          <p>Ainda não. Por enquanto, só no Windows 10 e 11.</p>
+        </details>
+        <details>
+          <summary>A esteira garante venda ou público?</summary>
+          <p>Não. Ela entrega o trabalho descrito na página dela. Quanto ele vende depende do seu produto e do seu público.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <section class="secao caixa" aria-label="Os planos">
-    <ul class="lista">
-      <li id="gratis">
-        <div class="plano">
-          <div><h2 class="h3-plano">Grátis</h2><p class="preco">R$ 0</p></div>
-          <div>
-            <p class="resumo">Pra trabalhar a sério desde o primeiro dia.</p>
-            <ul>
-              <li>Incipit Code com ajudantes sem limite, tela dividida e fala virando texto no seu computador</li>
-              <li>Até 2 esteiras com rotina de horário e 3 modelos de esteira de amostra</li>
-              <li>Incipit Hub com a Central de uma empresa e o menu do Incipit Code (em breve)</li>
-              <li>Incipit Play inteiro</li>
-              <li>Tudo roda no seu computador</li>
-            </ul>
-          </div>
-          <a class="bt" href="/baixar">Baixar grátis</a>
-        </div>
-      </li>
-      <li id="vitalicio">
-        <div class="plano">
-          <div>
-            <h2 class="h3-plano">Vitalício</h2>
-            <p class="preco" data-preco="code">R$ 497</p><p class="preco-depois" data-preco-depois="code">Preço de lançamento: pros primeiros 100. Depois, R$ 697.</p>
-          </div>
-          <div>
-            <p class="resumo">O Incipit Code, pago uma vez.</p>
-            <ul>
-              <li>Esteiras com rotina de horário sem limite</li>
-              <li>Até 3 computadores seus ao mesmo tempo</li>
-              <li>Todas as atualizações da versão 1; a versão 2 sai com desconto pra quem já tem</li>
-            </ul>
-            <p class="nota-plano">Hub e o combo dos dois: preço em breve.</p>
-          </div>
-          {VENDA.ligada ? <a class="bt bt-atalho" href="#comprar">Comprar</a> : <a class="bt" href="#comprar">Quero o vitalício</a>}
-        </div>
-      </li>
-      <li id="enterprise">
-        <div class="plano">
-          <div><h2 class="h3-plano">Enterprise</h2><p class="preco preco-texto">Por contrato</p></div>
-          <div>
-            <p class="resumo">Pra empresa que põe o time inteiro nos apps.</p>
-            <ul>
-              <li>Tudo liberado, sem selo de plano</li>
-              <li>Registro do que foi pedido aos ajudantes, guardado na empresa</li>
-              <li>Implantação e suporte com prazo</li>
-              <li>A empresa escolhe quando aplicar cada atualização</li>
-            </ul>
-          </div>
-          <a class="bt" href="/empresas">Para empresas</a>
-        </div>
-      </li>
-    </ul>
-    {VENDA.ligada ? (
-      <div class="dois comprar" id="comprar">
-        <div>
-          <h2 class="titulo-secao">Quero o <em>vitalício.</em></h2>
-          <p class="texto-secao">Você paga no Mercado Pago, com Pix ou cartão em até 12x. Assim que aprova, a chave aparece na tela e o app ativa com ela ou com o e-mail da compra. Tem 7 dias pra desistir com o dinheiro de volta.</p>
-        </div>
-        <div class="comprar-caixa">
-          <button class="bt bt-forte" type="button" data-comprar="code" data-rotulo-preco="code">Comprar o vitalício</button>
-          <p class="meta" data-compra-status role="status" aria-live="polite"></p>
-          <p class="meta">Pagamento processado pelo Mercado Pago. A Incipit não vê nem guarda o número do seu cartão.</p>
-        </div>
-      </div>
-    ) : (
-      <div class="dois comprar" id="comprar">
-        <div>
-          <h2 class="titulo-secao">Quero o <em>vitalício.</em></h2>
-          <p class="texto-secao">Por enquanto a licença sai numa conversa com a gente. O botão abre o seu e-mail com a mensagem pronta, e você confere antes de mandar.</p>
-        </div>
-        <div><Contato assunto="Licença vitalícia do Incipit Code" /></div>
-      </div>
-    )}
-    <p class="nota">O Claude de cada pessoa é contratado à parte, direto com a Anthropic. Nada dele é cobrado pelo Incipit.</p>
-  </section>
-
-  {VENDA.ligada && <script src="/js/compra.js" defer></script>}
-  <CenaFinal pintura="03-empresa"><Fragment slot="titulo">Comece pelo <em>grátis.</em></Fragment>Ele é completo. Quando quiser mais, o vitalício está aqui.</CenaFinal>
+  <CenaFinal pintura="03-empresa"><Fragment slot="titulo">Comece pelo <em>grátis.</em></Fragment>Baixe o Incipit Code e teste o roteiro de vídeo curto.</CenaFinal>
 </Base>
