@@ -8,7 +8,6 @@
 .e-etiqueta .icone-esteira { width: 22px; height: 22px; flex: none; }
 .e-titulo { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -0.03em; max-width: 15ch; text-wrap: balance; }
 .e-frase { margin-top: 24px; font-size: 22px; line-height: 1.45; color: var(--texto); max-width: 30ch; text-wrap: pretty; }
-.e-quem { margin-top: 10px; font-size: 18px; color: var(--texto-2); }
 .e-preco-linha { display: flex; align-items: flex-end; gap: 18px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--fio); }
 .e-preco { font: 500 64px/0.9 var(--sans); letter-spacing: -0.045em; color: var(--destaque); white-space: nowrap; }
 .e-preco-sob { font-size: 16px; line-height: 1.35; color: var(--texto-2); padding-bottom: 2px; }
@@ -51,6 +50,7 @@
 .e-passo-num { display: block; font: 600 15px/1 var(--sans); color: var(--destaque); letter-spacing: 0.06em; }
 .e-passo-nome { margin-top: 14px; font: 500 26px/1.15 var(--sans); letter-spacing: -0.03em; }
 .e-passos p { margin-top: 10px; color: var(--texto-2); font-size: 17px; max-width: 34ch; text-wrap: pretty; }
+.e-precisa { margin-top: 32px; }
 .e-aviso { margin-top: 24px; padding-left: 16px; border-left: 2px solid var(--destaque); color: var(--texto); }
 
 /* ===== caixa de preço (régua 2, Sublime: um objeto, o preço e um botão) ===== */
@@ -58,7 +58,6 @@
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: #fff; border: 2px solid var(--destaque); border-radius: 16px; overflow: hidden;
 }
 .preco-lado { padding: 48px 44px; background: var(--sup); border-right: 1px solid var(--fio); display: flex; flex-direction: column; justify-content: center; }
-.preco-lado .etiqueta { margin-bottom: 14px; }
 .preco-nome { font-size: 30px; line-height: 1.15; max-width: 18ch; }
 .preco-valor { margin-top: 28px; font: 500 76px/0.95 var(--sans); letter-spacing: -0.045em; color: var(--destaque); }
 .preco-sob { margin-top: 12px; color: var(--texto-2); font-size: 16px; max-width: 30ch; }
@@ -68,9 +67,6 @@
 .preco-junto > div:last-child { border-bottom: 0; }
 .preco-junto dt { font-weight: 600; font-size: 19px; }
 .preco-junto dd { margin: 6px 0 0; color: var(--texto-2); font-size: 17px; max-width: 52ch; }
-.aviso-ia { margin-top: 24px; padding: 22px 26px; border: 1px solid var(--fio-forte); border-radius: 8px; font-size: 16px; line-height: 1.55; color: var(--texto-2); max-width: none; }
-.aviso-ia strong { color: var(--texto); font-weight: 600; }
-.aviso-data { margin-top: 6px; font-size: 14px; }
 
 /* ===== outras esteiras ===== */
 .e-outras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
@@ -88,21 +84,12 @@
 
 /* ===== página de preços ===== */
 .p-topo { padding-top: 56px; }
-.p-topo-grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; }
-.p-titulo { font-size: clamp(44px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -0.015em; }
-.p-titulo em { font-style: normal; color: var(--destaque); }
-.p-apoio { font-size: 21px; line-height: 1.45; color: var(--texto-2); max-width: 32ch; padding-bottom: 8px; }
-.p-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--fio-forte); border-bottom: 1px solid var(--fio); }
-.p-app { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 24px 24px 24px 0; }
-.p-app + .p-app { padding-left: 24px; border-left: 1px solid var(--fio); }
-.p-app-nome { font: 500 24px/1.2 var(--sans); letter-spacing: -0.03em; }
-.p-app-preco { font: 600 20px/1.2 var(--sans); }
-.p-app-linha { grid-column: 1 / -1; color: var(--texto-2); font-size: 16px; }
-.p-app-linha a { color: var(--destaque); white-space: nowrap; }
-
-.p-esteiras { padding-top: 96px; }
-.p-cabeca { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; }
-.p-cabeca .texto-secao { margin-top: 0; max-width: 40ch; font-size: 18px; }
+/* título pequeno e centrado, como o Sublime: o peso fica nos cartões */
+.p-titulo { font: 500 clamp(30px, 2.6vw, 38px)/1.1 var(--sans); letter-spacing: -0.03em; text-align: center; }
+.p-sub { margin-top: 10px; text-align: center; font-size: 17px; color: var(--texto-2); }
+.p-apps { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--fio); text-align: center; font-size: 17px; color: var(--texto-2); text-wrap: balance; }
+.p-apps a { color: var(--destaque); }
+.p-apps strong { color: var(--texto); font-weight: 600; }
 .p-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 48px; align-items: stretch; }
 .p-cartao {
   position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 24px 24px;
@@ -144,10 +131,6 @@
   .p-cartao-empresa .bt:hover { border-color: #b8cdff; color: #b8cdff; }
 }
 
-.p-junto { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--fio); }
-.p-junto dt { font-weight: 600; font-size: 18px; }
-.p-junto dd { margin: 8px 0 0; color: var(--texto-2); font-size: 16px; }
-
 .perguntas { margin-top: 8px; border-top: 1px solid var(--fio); }
 .perguntas details { border-bottom: 1px solid var(--fio); }
 .perguntas summary {
@@ -157,14 +140,13 @@
 .perguntas summary::-webkit-details-marker { display: none; }
 .perguntas summary::after { content: '+'; font: 400 28px/1 var(--sans); color: var(--destaque); flex: none; }
 .perguntas details[open] summary::after { content: '−'; }
-.perguntas details p { padding: 0 0 24px; color: var(--texto-2); max-width: 64ch; }
+.perguntas details p { padding: 0 0 24px; color: var(--texto-2); max-width: 56ch; }
 
 /* ===== tablet e celular ===== */
 @media (max-width: 1180px) {
   .p-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .p-cartao-linha { grid-template-columns: 64px minmax(0, 1fr) auto 200px; gap: 8px 24px; padding: 28px; }
   .e-outras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .p-junto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1000px) {
   .e-topo-grade { grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -176,10 +158,6 @@
 @media (max-width: 860px) {
   .p-cartao-linha { grid-template-columns: 64px minmax(0, 1fr) auto; }
   .p-cartao-linha .bt { grid-column: 2 / -1; grid-row: auto; justify-self: start; min-width: 220px; margin-top: 12px; }
-  .p-topo-grade { grid-template-columns: minmax(0, 1fr); }
-  .p-apps { grid-template-columns: minmax(0, 1fr); }
-  .p-app, .p-app + .p-app { padding: 20px 0; border-left: 0; }
-  .p-app + .p-app { border-top: 1px solid var(--fio); }
 }
 @media (max-width: 640px) {
   .e-topo { padding-top: 16px; }
@@ -193,7 +171,6 @@
   .preco-lado { padding: 32px 22px; }
   .preco-valor { font-size: 60px; }
   .preco-junto { padding: 4px 22px 12px; }
-  .aviso-ia { padding: 18px; }
   .e-outras { grid-template-columns: minmax(0, 1fr); }
   .p-grade { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   /* no celular o cartão fica curto: sem ícone, preço e condição numa linha só */
@@ -206,8 +183,6 @@
   .p-cartao .p-preco, .p-cartao-linha .p-valor .p-preco { margin: 0; padding: 0; font-size: 30px; }
   .p-cartao .p-sob, .p-cartao-linha .p-valor .p-sob { margin: 0; }
   .p-cartao .bt, .p-cartao-linha .bt { min-width: 0; margin-top: 10px; }
-  .p-junto { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .p-esteiras { padding-top: 72px; }
 }
 @media (max-width: 1240px) { .demo-cartao { left: -20px; } }
 @media (max-width: 1100px) {
@@ -240,10 +215,8 @@
   .preco-junto > div { padding: 14px 0; }
   .preco-junto dt { font-size: 17px; }
   .preco-junto dd { font-size: 15px; margin-top: 4px; }
-  .aviso-ia { font-size: 15px; }
   .p-topo { padding-top: 24px; }
-  .p-apps { margin-top: 32px; }
-  .p-esteiras { padding-top: 64px; }
-  .p-grade { margin-top: 24px; }
-  .p-junto { margin-top: 40px; }
+  .p-grade { margin-top: 28px; }
+  .p-titulo { font-size: 28px; }
+  .p-sub, .p-apps { font-size: 16px; }
 }

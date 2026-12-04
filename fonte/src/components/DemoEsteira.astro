@@ -25,7 +25,7 @@ const { e, video = null } = Astro.props;
     </div>
     {!video && (
       <div class="demo-cartao">
-        <p class="demo-cartao-topo">Esteira · {e.curto}</p>
+        <p class="demo-cartao-topo">Os {e.passos.length} passos</p>
         <ol class="demo-lista" aria-label={`Os passos da esteira ${e.nome}`}>
           {e.passos.map((p, i) => (
             <li class:list={{ 'demo-dono': i === e.passos.length - 1 }}>
@@ -36,5 +36,5 @@ const { e, video = null } = Astro.props;
       </div>
     )}
   </div>
-  <figcaption class="legenda">{video ? `A esteira ${e.curto.toLowerCase()} rodando no Incipit Code.` : 'O Incipit Code, o app grátis onde a esteira roda. A gravação desta esteira rodando entra neste lugar.'}</figcaption>
+  <figcaption class="legenda">{video ? `A esteira ${e.curto.toLowerCase()} rodando no Incipit Code.` : 'A gravação desta esteira no Incipit Code entra aqui.'}</figcaption>
 </figure>

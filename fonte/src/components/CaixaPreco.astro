@@ -5,29 +5,31 @@ import { reais, CLAUDE, type Esteira } from '../esteiras';
 interface Props { e: Esteira }
 const { e } = Astro.props;
 const gratis = e.preco === 0;
+const claude = e.uso === 'pesado'
+  ? `O Pro custa ${CLAUDE.pro} por mês. Se usar muito, o Max sai a partir de ${CLAUDE.max}.`
+  : `O Pro custa ${CLAUDE.pro} por mês, direto com a Anthropic.`;
 const junto = gratis
   ? [
-      ['Grátis de verdade', 'Sem cartão. O app pede só o seu e-mail na primeira abertura, pra avisar de versão nova.'],
-      ['Roda no Incipit Code', 'O app também é grátis, pra Windows 10 e 11.'],
+      ['Sem cartão', 'O app só pede o seu e-mail.'],
+      ['Conta do Claude, à parte', `É ela que faz o trabalho. O Pro custa ${CLAUDE.pro} por mês, direto com a Anthropic.`],
+      ['Roda no Incipit Code', 'Grátis, pra Windows 10 e 11.'],
     ]
   : [
-      ['1 ano de atualização', 'Toda versão nova da esteira chega sozinha por 1 ano. Depois disso ela continua funcionando na versão que você tem, enquanto o Incipit Code e a sua conta do Claude rodarem no seu computador.'],
-      ['Garantia de 7 dias', 'Não gostou, escreve pra gente em até 7 dias da compra, ou da liberação da esteira se ela vier depois, e o dinheiro volta inteiro.'],
-      ['Pix ou cartão em até 12x', 'O valor de cada parcela, os juros, quando houver, e o total aparecem na tela de pagamento antes de você confirmar.'],
-      ['Roda no Incipit Code', 'O app é grátis, pra Windows 10 e 11. A esteira entra nele com a sua licença.'],
+      ['Garantia de 7 dias', '<a href="/reembolso">Como funciona o reembolso</a>'],
+      ['Conta do Claude, à parte', claude],
+      ['Roda no Incipit Code', 'Grátis, pra Windows 10 e 11.'],
     ];
 ---
 <section class="secao caixa" id="preco" aria-labelledby="t-preco">
   <div class="preco-caixa">
     <div class="preco-lado">
-      <p class="etiqueta">{gratis ? 'Grátis' : 'Pago uma vez'}</p>
       <h2 class="preco-nome" id="t-preco">{e.nome}</h2>
       {gratis ? (
         <p class="preco-valor">Grátis</p>
       ) : e.lancamento ? (
         <>
           <p class="preco-valor">{reais(e.lancamento)}</p>
-          <p class="preco-sob">Preço de lançamento, pros primeiros 100. Depois, {reais(e.preco)}.</p>
+          <p class="preco-sob">Pros primeiros 100. Depois, {reais(e.preco)}.</p>
         </>
       ) : (
         <p class="preco-valor">{reais(e.preco)}</p>
@@ -37,14 +39,5 @@ const junto = gratis
     <dl class="preco-junto">
       {junto.map(([k, v]) => (<div><dt>{k}</dt><dd set:html={(v ?? '').replace('e-mail', '<span class=\"nq\">e-mail</span>')} /></div>))}
     </dl>
-  </div>
-  <div class="aviso-ia">
-    <p><strong>O que mais custa:</strong> a esteira trabalha com o Claude da sua conta, contratado direto com a Anthropic, e a Incipit não cobra nem recebe nada dele.
-    O plano Pro custa {CLAUDE.pro} por mês ({CLAUDE.proAnual} no plano anual), sem imposto.
-    {e.uso === 'pesado'
-      ? ` Esta esteira faz bastante trabalho em cada pedido, e o Pro tem limite de uso por período: se você bater nele, o Max, a partir de ${CLAUDE.max} por mês, dá cinco vezes mais uso.`
-      : ' O Pro é o plano mínimo.'}
-    {' '}Os limites e o que cada plano inclui estão em claude.com/pricing.</p>
-    <p class="aviso-data">Preços da Anthropic lidos em {CLAUDE.lidoEm}.</p>
   </div>
 </section>

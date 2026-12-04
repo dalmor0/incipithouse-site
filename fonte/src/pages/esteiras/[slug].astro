@@ -30,14 +30,13 @@ const jsonLd = [{
   <section class="caixa e-topo">
     <div class="e-topo-grade">
       <div class="e-topo-texto">
-        <p class="etiqueta e-etiqueta"><IconeEsteira nome={e.icone} />Esteira do Incipit Code</p>
+        <p class="etiqueta e-etiqueta"><IconeEsteira nome={e.icone} />{e.paraQuem}</p>
         <h1 class="e-titulo">{e.nome}</h1>
         <p class="e-frase">{e.frase}</p>
-        <p class="e-quem">{e.paraQuem}.</p>
         <div class="e-preco-linha">
           <p class="e-preco">{gratis ? 'Grátis' : reais(precoAgora(e))}</p>
           <p class="e-preco-sob">
-            {gratis ? <>no Incipit Code, com o seu <span class="nq">e-mail</span></> : e.lancamento ? <>pros primeiros 100.<br />Depois, {reais(e.preco)}.</> : <>pago uma vez,<br />sem mensalidade</>}
+            {gratis ? <>no Incipit Code, com o seu <span class="nq">e-mail</span></> : e.lancamento ? <>pros primeiros 100.<br />Depois, {reais(e.preco)}.</> : <>pago uma vez</>}
           </p>
         </div>
         <div class="e-acao">
@@ -53,15 +52,20 @@ const jsonLd = [{
   <section class="secao caixa" aria-labelledby="t-recebe">
     <div class="dois">
       <h2 class="titulo-secao" id="t-recebe">O que você <em>recebe.</em></h2>
-      <ul class="itens rota e-recebe">
-        {e.recebe.map((r) => <li class="parada">{r}</li>)}
-      </ul>
+      <div>
+        <ul class="itens rota e-recebe">
+          {e.recebe.map((r) => <li class="parada">{r}</li>)}
+        </ul>
+        <dl class="req e-precisa">
+          {e.precisa.map((p, i) => (<div><dt>{i === 0 ? 'Você precisa de' : 'E também'}</dt><dd>{p}</dd></div>))}
+        </dl>
+        {e.aviso && <p class="nota e-aviso">{e.aviso}</p>}
+      </div>
     </div>
   </section>
 
   <section class="secao caixa" id="como-trabalha" aria-labelledby="t-passos">
     <h2 class="titulo-secao" id="t-passos">Como ela <em>trabalha.</em></h2>
-    <p class="texto-secao">Cada passo é feito por um ajudante no seu Incipit Code. Nos passos de crítica, quem lê não viu a conversa que gerou o trabalho, e nada sai sem o seu ok.</p>
     <ol class="e-passos">
       {e.passos.map((p, i) => (
         <li>
@@ -71,20 +75,6 @@ const jsonLd = [{
         </li>
       ))}
     </ol>
-  </section>
-
-  <section class="secao caixa" aria-labelledby="t-precisa">
-    <div class="dois">
-      <h2 class="titulo-secao" id="t-precisa">O que você <em>precisa.</em></h2>
-      <div>
-        <dl class="req">
-          <div><dt>Computador</dt><dd>Windows 10 ou 11, com o Incipit Code instalado (grátis)</dd></div>
-          <div><dt>Conta do Claude</dt><dd>A sua, contratada direto com a Anthropic. O preço está logo abaixo, na caixa de preço</dd></div>
-          {e.precisa.map((p, i) => (<div><dt>{i === 0 ? 'Pra começar' : 'Também'}</dt><dd>{p}</dd></div>))}
-        </dl>
-        {e.aviso && <p class="nota e-aviso">{e.aviso}</p>}
-      </div>
-    </div>
   </section>
 
   <CaixaPreco e={e} />
@@ -102,8 +92,8 @@ const jsonLd = [{
         </li>
       ))}
     </ul>
-    <p class="nota"><a href="/planos">Todas as esteiras e os preços</a></p>
+    <p class="nota"><a href="/planos">Todos os preços</a></p>
   </section>
 
-  <CenaFinal pintura="06-maquina"><Fragment slot="titulo">Comece pelo <em>app grátis.</em></Fragment>Baixe o Instalador, instale o Incipit Code e entre com a sua conta do Claude. A esteira entra nele quando você quiser.</CenaFinal>
+  <CenaFinal pintura="06-maquina"><Fragment slot="titulo">Comece pelo <em>app grátis.</em></Fragment>A esteira roda no Incipit Code, que é grátis.</CenaFinal>
 </Base>

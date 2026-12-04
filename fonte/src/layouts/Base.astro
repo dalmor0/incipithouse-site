@@ -21,7 +21,7 @@ const connect = VENDA.ligada ? `'self' ${new URL(VENDA.api).origin}` : "'self'";
 const csp = `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src ${connect}; frame-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests`;
 const menu = [
   { href: '/#apps', nome: 'Apps', ativo: ['/hub', '/code', '/play'].includes(caminho) },
-  { href: '/planos', nome: 'Esteiras e preços', ativo: caminho === '/planos' || caminho.startsWith('/esteiras/') },
+  { href: '/planos', nome: 'Preços', ativo: caminho === '/planos' || caminho.startsWith('/esteiras/') },
   { href: '/empresas', nome: 'Para empresas', ativo: caminho === '/empresas' },
 ];
 ---
@@ -86,7 +86,7 @@ const menu = [
           <a href="/hub">Hub</a>
           <a href="/code">Code</a>
           <a href="/play">Play</a>
-          <a href="/planos">Esteiras e preços</a>
+          <a href="/planos">Preços</a>
           <a href="/empresas">Para empresas</a>
           <a href="/privacidade">Privacidade</a>
           <a href="/termos">Termos</a>

@@ -13,5 +13,4 @@ const href = gratis ? linkBaixar() : e.link || `mailto:${CONTATO.email}?subject=
 const texto = gratis ? 'Baixar grátis' : e.link ? `Comprar por ${reais(precoAgora(e))}` : 'Quero comprar';
 ---
 <a class:list={['bt', { 'bt-forte': forte, 'bt-cheio': cheio }]} href={href} data-esteira={e.id}>{texto}</a>
-{meta && !gratis && !e.link && <p class="meta">A loja abre em breve. Por enquanto, o botão abre o seu <span class="nq">e-mail</span> com o pedido pronto e a gente responde com o link de pagamento.</p>}
-{meta && gratis && <p class="meta">Grátis no Incipit Code. Na primeira abertura, o app pede o seu <span class="nq">e-mail</span> e a esteira já vem liberada.</p>}
+{meta && !gratis && !e.link && <p class="meta">Abre o seu <span class="nq">e-mail</span> com o pedido pronto.</p>}
